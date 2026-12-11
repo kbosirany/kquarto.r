@@ -1,0 +1,70 @@
+# kquarto.r : contexte du projet
+
+Ce que le code et git ne disent pas : le but, les décisions en vigueur, les
+questions ouvertes. Mettre ce fichier à jour dans la même PR que le
+changement : remplacer la ligne périmée, dater, citer l'issue. Rester sous
+100 lignes ; l'historique va dans `NEWS.md` et les issues.
+
+## But
+
+Rédiger des rapports (books Quarto) et des présentations dans un package R
+et les publier dans son site pkgdown, sans lien avec une institution : pas
+de charte, pas de forge, pas d'infrastructure d'un employeur.
+
+Test d'un ajout : sert-il à publier dans le site pkgdown, ou à exécuter les
+chapitres ? Sinon, chercher d'abord ce que Quarto fait déjà. Ce qui est
+propre à une institution va dans un package qui dépend de `kquarto.r`.
+
+Attributs de qualité, par ordre (repris de `quarto.r` le 2026-12-11,
+**à valider**) : simplicité de maintenance, stabilité pour les packages et
+projets qui en dépendent, portabilité (Linux, Windows, macOS), vitesse de
+rendu.
+
+## Dépendants
+
+- `quarto.r` (forge INRAE, `umr-g-eau/quarto.r`) : charte INRAE (templates
+  `inrae*`, template pkgdown), composant GitLab `quarto-render` et image de
+  base des projets INRAE. Il importe et ré-exporte `kquarto.r` : ses
+  projets appellent `quarto.r::kable()`, `quarto.r::source_report_setup()`,
+  `quarto.r::build_site()`... Un changement cassant ici les atteint.
+
+## Décisions en vigueur
+
+- 2026-12-11 (#1) : `kquarto.r` est le cœur, sur GitHub, indépendant
+  d'INRAE ; `quarto.r` en dépend, jamais l'inverse. Import en un commit
+  depuis `quarto.r@0825fc3` (l'historique reste sur la forge). Licence
+  AGPL (>= 3), comme `quarto.r` : un fork sous la même licence ne demande
+  pas de relicencier. Revient sur la décision du 2026-12-05 de `quarto.r`
+  (suppression de `kquarto.r`).
+- Une charte s'ajoute par un autre package : `inst/templates/<nom>/`,
+  fichiers communs dans `inst/shared/<nom>/` (`shared: <nom>` dans
+  `template.yml`), template par défaut par l'option `kquarto.r.template`.
+  Les tests l'exercent avec le template neutre de
+  `tests/testthat/fixtures/`.
+- Un dossier de `reports/` ou `presentations/` dont le nom commence par
+  `_` ou `.` n'est pas publié (règle de Quarto) ; le filtre est dans
+  `list_books()` et `list_presentations()`.
+
+## Périmètre
+
+`kable()` et `source_report_setup()` sont appelés dans les chapitres des
+projets (via `quarto.r`) : les retirer casserait leurs rapports.
+
+## Conventions
+
+- Code, commentaires, roxygen et commits (`feat:`, `fix:`...) en anglais ;
+  `README.md` et `NEWS.md` en français. 80 caractères par ligne.
+- Une fonction par fichier est la règle ; les fichiers actuels regroupent
+  plusieurs fonctions.
+- Branches : issue, branche depuis `dev`, PR en brouillon vers `dev` ;
+  `dev` va dans `main` pour une version.
+
+## Vérifier un changement
+
+Installer le package avant les tests : les chapitres rendus par Quarto
+appellent `kquarto.r::` dans un autre processus, que `load_all()` ne couvre
+pas.
+
+```bash
+R CMD INSTALL . && Rscript -e 'devtools::test()'
+```

@@ -6,7 +6,7 @@ template:
   bootstrap: 5
 
 # Le site de la branche main est publié à la racine, celui de la branche
-# dev dans /dev (voir .github/workflows/pkgdown.yaml).
+# dev dans /dev (voir .github/workflows/CI.yaml).
 development:
   mode: auto
 
@@ -33,6 +33,7 @@ reference:
   - title: Site pkgdown
     contents:
       - build_site
+      - build_site_ci
       - render_site_item
       - update_pkgdown_yml
   - title: Templates

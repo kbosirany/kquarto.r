@@ -10,3 +10,8 @@
 ^AGENTS\.md$
 ^CLAUDE\.md$
 ^Dockerfile$
+^reports$
+^reports$
+^dev$
+^\.dockerignore$
+^\.devcontainer$

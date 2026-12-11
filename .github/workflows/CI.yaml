@@ -1,0 +1,58 @@
+# Template kpkg.r 0.8.0: github/CI.yaml, adapted (#9)
+# Continuous integration of the package in the image of its Dockerfile
+# (kpkg.r::use_kpkg_docker()): the reusable workflows of
+# https://github.com/kbosirany/kpkg.r, at the tag after `@`. As a pipeline
+# of GitLab, the job `image` runs first, once, and the others wait for it.
+# - image: r-image builds the image when DESCRIPTION or the Dockerfile
+#   change, else uses the one of main or dev;
+# - check: R CMD check with R release on Ubuntu, in the image (macOS
+#   and Windows: workflow R-CMD-check-os, on main and dev only);
+# - pkgdown: site on the gh-pages branch, main at the root and dev in
+#   /dev, by dev/build_site.R when the package has it (folder of the
+#   site: KPKG_DEST), else pkgdown::build_site().
+# Adapted for kquarto.r (#9): the books of `reports/` are rendered before
+# the site, one job by book, by the workflow quarto-render of this package
+# at the same commit (`./`): the CI tests it on the demonstration book.
+# r-pkgdown receives them (`rendered`, kpkg.r#29), not rendering them again.
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+name: CI
+
+permissions: read-all
+
+jobs:
+  image:
+    uses: kbosirany/kpkg.r/.github/workflows/r-image.yaml@v0.8.0
+    # To push the image to ghcr.io
+    permissions:
+      contents: read
+      packages: write
+
+  check:
+    needs: image
+    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v0.8.0
+    with:
+      os: '["ubuntu-latest"]'
+      image: ${{ needs.image.outputs.image }}
+
+  render:
+    uses: ./.github/workflows/quarto-render.yaml
+    with:
+      # Kept by hand: a book missing here stops the job `pkgdown`
+      items: '["reports/01_demo_fr"]'
+
+  pkgdown:
+    needs: [image, render]
+    uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@v0.8.0
+    with:
+      image: ${{ needs.image.outputs.image }}
+      rendered: true
+    # To push the site to the gh-pages branch
+    permissions:
+      contents: write

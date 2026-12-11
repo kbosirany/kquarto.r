@@ -1,0 +1,35 @@
+# Changements
+
+## kquarto.r 0.1.0
+
+- [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/reference/build_site_ci.md)
+  construit le site pkgdown dans un job de CI : elle lit `KPKG_DEST`,
+  `KPKG_OUTPUT_FORMAT`, `KPKG_RENDERED` et `CI_PAGES_URL`, que chaque
+  `dev/build_site.R` relisait à sa façon. Le script d’un package se
+  réduit à
+  [`kquarto.r::build_site_ci()`](https://kbosirany.github.io/kquarto.r/reference/build_site_ci.md)
+  ([\#9](https://github.com/kbosirany/kquarto.r/issues/9)).
+- Workflow GitHub réutilisable `quarto-render` : chaque livre et chaque
+  présentation est rendu dans son propre job, en parallèle, puis
+  `r-pkgdown` de kpkg.r (entrée `rendered`, kpkg.r#29) construit le site
+  sans les rendre à nouveau. Équivalent du composant GitLab de
+  `quarto.r`. La CI de kquarto.r l’exerce sur un livre de démonstration
+  (`reports/`), publié sur son site
+  ([\#9](https://github.com/kbosirany/kquarto.r/issues/9)).
+- Premier import : le cœur de `quarto.r` 0.8.0 (forge INRAE,
+  `umr-g-eau/quarto.r@0825fc3`), sans la charte INRAE, le template
+  pkgdown, le composant GitLab `quarto-render` ni l’image Docker, qui
+  restent dans `quarto.r`. Les options deviennent `kquarto.r.*` et le
+  dossier des templates utilisateur
+  `tools::R_user_dir("kquarto.r", "data")`
+  ([\#1](https://github.com/kbosirany/kquarto.r/issues/1)).
+- CI : les workflows réutilisables de kpkg.r 0.8.0
+  ([\#3](https://github.com/kbosirany/kquarto.r/issues/3),
+  [\#7](https://github.com/kbosirany/kquarto.r/issues/7),
+  [\#9](https://github.com/kbosirany/kquarto.r/issues/9)). Un seul
+  workflow, `CI` : l’image du `Dockerfile` (R, Quarto, dépendances),
+  puis le check Ubuntu et le site dedans, le livre de démonstration
+  rendu à part. macOS et Windows dans `R-CMD-check-os`, sur `main` et
+  `dev` seulement, avec la même version de Quarto. `image-cleanup`
+  nettoie ghcr.io chaque semaine ; `.devcontainer` ouvre le package dans
+  l’image, pour tester avant un push.

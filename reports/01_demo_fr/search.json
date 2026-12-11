@@ -1,0 +1,22 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Démonstration",
+    "section": "",
+    "text": "Introduction\nCe livre de démonstration a été créé avec kquarto.r::create_book(). La CI de kquarto.r le rend dans son propre job (workflow quarto-render), puis le publie dans le site pkgdown : il vérifie à chaque push que cette chaîne fonctionne.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "chapitre_01_un-tableau.html",
+    "href": "chapitre_01_un-tableau.html",
+    "title": "1  Un tableau",
+    "section": "",
+    "text": "Un chapitre exécute du code R et appelle les fonctions du package, ici kquarto.r::kable() :\n\nkquarto.r::kable(head(mtcars[, 1:4]), title = \"Premières lignes de mtcars\")\n\n\n\nPremières lignes de mtcars\n\n\n\nmpg\ncyl\ndisp\nhp\n\n\n\n\nMazda RX4\n21.0\n6\n160\n110\n\n\nMazda RX4 Wag\n21.0\n6\n160\n110\n\n\nDatsun 710\n22.8\n4\n108\n93\n\n\nHornet 4 Drive\n21.4\n6\n258\n110\n\n\nHornet Sportabout\n18.7\n8\n360\n175\n\n\nValiant\n18.1\n6\n225\n105",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Un tableau</span>"
+    ]
+  }
+]

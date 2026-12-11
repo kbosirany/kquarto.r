@@ -1,3 +1,5 @@
+# kquarto.r (development version)
+
 # kquarto.r 0.1.0
 
 * `build_site_ci()` construit le site pkgdown dans un job de CI : elle lit

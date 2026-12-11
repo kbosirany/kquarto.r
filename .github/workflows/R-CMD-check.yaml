@@ -21,23 +21,21 @@ permissions: read-all
 jobs:
   # macOS and Windows, on the runners
   check:
-    # TODO(#3): @v1.2.0 once kbosirany/kworkflows#11 is released
-    uses: kbosirany/kworkflows/.github/workflows/r-check.yaml@11-quarto-of-dockerfile
+    uses: kbosirany/kworkflows/.github/workflows/r-check.yaml@v1.2.0
     with:
       os: '["macos-latest", "windows-latest"]'
       r: '[]'
 
   # Ubuntu, in the image of the Dockerfile
   image:
-    uses: kbosirany/kworkflows/.github/workflows/r-image.yaml@v1.1.0
+    uses: kbosirany/kworkflows/.github/workflows/r-image.yaml@v1.2.0
     permissions:
       contents: read
       packages: write
 
   check-image:
     needs: image
-    # TODO(#3): @v1.2.0 once kbosirany/kworkflows#11 is released
-    uses: kbosirany/kworkflows/.github/workflows/r-check.yaml@11-quarto-of-dockerfile
+    uses: kbosirany/kworkflows/.github/workflows/r-check.yaml@v1.2.0
     with:
       os: '["ubuntu-latest"]'
       r: '[]'

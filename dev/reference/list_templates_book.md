@@ -2,7 +2,7 @@
 
 List the available book templates
 
-## Usage
+## Utilisation
 
 ``` r
 list_templates_book(packages = NULL)
@@ -14,7 +14,7 @@ list_templates_book(packages = NULL)
 
   Names of other packages whose templates are listed too.
 
-## Value
+## Valeur de retour
 
 A data frame with the template `name`, its `source` (`"user"`,
 `"package"` for the templates of kquarto.r, or the name of another
@@ -40,12 +40,10 @@ or by setting the option `kquarto.r.template` (e.g. in its `.onLoad()`
 or in a user's `.Rprofile`):
 `options(kquarto.r.template = "monpkg::charte")`.
 
-## Examples
+## Exemples
 
 ``` r
 list_templates_book()
-#>      name  source
-#> 1 default package
-#>                                                                   path
-#> 1 /tmp/Rtmp8qhOEr/temp_libpath1db962a60124/kquarto.r/templates/default
+#>      name  source                                                      path
+#> 1 default package /usr/local/lib/R/site-library/kquarto.r/templates/default
 ```

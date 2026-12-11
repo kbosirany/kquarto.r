@@ -1,4 +1,4 @@
-# Package index
+# Index du paquet
 
 ## Créer et générer des books
 
@@ -38,6 +38,8 @@
 
 - [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md)
   : Build a pkgdown site including the rendered books
+- [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site_ci.md)
+  : Build the pkgdown site in a CI job
 - [`render_site_item()`](https://kbosirany.github.io/kquarto.r/dev/reference/render_site_item.md)
   : Render one book or presentation in the folder of the pkgdown site
 - [`update_pkgdown_yml()`](https://kbosirany.github.io/kquarto.r/dev/reference/update_pkgdown_yml.md)

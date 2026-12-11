@@ -5,7 +5,7 @@ book folder and appends it to `book: chapters` in `_quarto.yml`. The
 number is the highest existing number for this prefix, plus one, so
 `index.qmd` is never touched and chapters start at `01`.
 
-## Usage
+## Utilisation
 
 ``` r
 create_book_chapter(
@@ -42,18 +42,18 @@ create_book_chapter(
   `_quarto.yml`: `"chapitre"` for French, `"chapter"` otherwise (see
   [`chapter_prefix()`](https://kbosirany.github.io/kquarto.r/dev/reference/chapter_prefix.md)).
 
-## Value
+## Valeur de retour
 
 The path of the chapter file, invisibly.
 
-## Details
+## Détails
 
 When the book folder has a `setup.R` (the templates of
 [`create_book()`](https://kbosirany.github.io/kquarto.r/dev/reference/create_book.md)
 provide one), the chapter starts with a hidden `setup` chunk that calls
 [`source_report_setup()`](https://kbosirany.github.io/kquarto.r/dev/reference/source_report_setup.md).
 
-## Examples
+## Exemples
 
 ``` r
 tmp <- tempfile()

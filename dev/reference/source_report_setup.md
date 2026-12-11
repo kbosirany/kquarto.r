@@ -6,7 +6,7 @@ works during `quarto render` (the working directory is the book folder)
 and when the chunks are run by hand (the working directory is often the
 project root, or any folder of it).
 
-## Usage
+## Utilisation
 
 ``` r
 source_report_setup(
@@ -37,18 +37,18 @@ source_report_setup(
   environment, where the chunks of a chapter are evaluated, so the
   objects it creates are available in the chunks.
 
-## Value
+## Valeur de retour
 
 The path of the sourced file, invisibly.
 
-## Details
+## Détails
 
 The file is searched in each folder from the working directory up to the
 root of the file system: first `file` in the folder itself when it is
 named `report`, then `path_reports/report/file`. The first one found is
 sourced.
 
-## Examples
+## Exemples
 
 ``` r
 tmp <- tempfile()

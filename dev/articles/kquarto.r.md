@@ -7,7 +7,6 @@ indépendant, sans package ni site. Dans un package, les dossiers de
 rapport sont ajoutés à `.Rbuildignore`.
 
 ``` r
-
 library(kquarto.r)
 
 projet <- file.path(tempdir(), "mon_projet")
@@ -22,7 +21,6 @@ crée un dossier par rapport, copie les fichiers du template et écrit un
 vecteur nommé permet de ne changer que certains titres.
 
 ``` r
-
 create_book(
   c("rapport_technique", "note_synthese"),
   path_reports = projet,
@@ -62,7 +60,6 @@ cat(readLines(yml), sep = "\n")
 Tout autre champ du `_quarto.yml` peut être passé par `...` :
 
 ``` r
-
 create_book(
   "rapport",
   format = list(html = list(theme = "flatly", `code-fold` = TRUE))
@@ -77,7 +74,6 @@ la langue du book (`chapitre` en français, `chapter` sinon).
 prend le numéro suivant et met à jour `_quarto.yml` :
 
 ``` r
-
 create_book_chapter("rapport_technique", "Résultats", path_reports = projet)
 #> Chapter created: rapport_technique/chapitre_03_resultats.qmd
 list_books(projet)
@@ -96,7 +92,6 @@ Par défaut, le rapport est généré dans `_book/` à l’intérieur de son
 dossier ; `output_dir` est un chemin relatif au dossier du rapport.
 
 ``` r
-
 render_book("rapport_technique")
 render_book("rapport_technique", output_dir = "../docs/rapport_technique")
 render_book() # tous les books du dossier courant
@@ -112,7 +107,6 @@ avec `quarto install tinytex`). `kquarto.r` ne dépend d’aucune
 distribution LaTeX.
 
 ``` r
-
 create_book("rapport", author = "Kevin Orlando",
             formats = c("html", "typst", "pdf"))
 render_book("rapport", output_format = "typst")
@@ -137,7 +131,6 @@ le `type` (`book` par défaut, ou `presentation`), et chaque fonction de
 liste ne montre que son type.
 
 ``` r
-
 create_presentation(
   "seminaire",
   title = "Mon séminaire",
@@ -188,7 +181,6 @@ barre de navigation de `_pkgdown.yml` (menus `Reports` et
 :
 
 ``` r
-
 build_site()
 
 # Le HTML est toujours rendu ; d'autres formats s'ajoutent, pour les
@@ -203,7 +195,6 @@ ne le rend pas et la barre de navigation ne le liste pas. C’est la place
 d’un brouillon, rendu à la main :
 
 ``` r
-
 create_presentation("_seminaire-interne")
 render_presentation("_seminaire-interne")
 ```
@@ -218,7 +209,6 @@ tous les fichiers à copier dans un nouveau rapport (chapitres,
 peut devenir un template :
 
 ``` r
-
 create_template_book("mon_template", from = "rapport_technique")
 list_templates_book()
 create_book("nouveau_rapport", template = "mon_template")
@@ -233,7 +223,6 @@ Un package peut aussi livrer ses propres templates dans
 `inst/templates/<nom>/`, par exemple pour une charte graphique :
 
 ``` r
-
 # Depuis la racine du package monpkg
 create_template_book("charte", dir = "inst/templates")
 

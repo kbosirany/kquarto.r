@@ -4,7 +4,7 @@ Creates a folder for each report in `dirname_reports`, copies the files
 of `template` into it and writes a `_quarto.yml` (project of type
 `book`) filled with the given title, author, language, ...
 
-## Usage
+## Utilisation
 
 ``` r
 create_book(
@@ -109,18 +109,18 @@ create_book(
   `_quarto.yml` whose file still exists are kept in `book: chapters`,
   after those of the template.
 
-## Value
+## Valeur de retour
 
 The paths of the report folders, invisibly.
 
-## Details
+## Détails
 
 When `path_reports` is the root of an R package (it contains a
 `DESCRIPTION` file), the report folders are also added to
 `.Rbuildignore`; when it is a folder of the root of a package (e.g.
 `reports/`), this folder is added.
 
-## Examples
+## Exemples
 
 ``` r
 tmp <- tempfile()

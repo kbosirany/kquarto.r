@@ -3,19 +3,19 @@
 Returns the option `kquarto.r.template_dir` if set, otherwise
 `tools::R_user_dir("kquarto.r", "data")/templates`.
 
-## Usage
+## Utilisation
 
 ``` r
 template_dir()
 ```
 
-## Value
+## Valeur de retour
 
 A path.
 
-## Examples
+## Exemples
 
 ``` r
 template_dir()
-#> [1] "/home/runner/.local/share/R/kquarto.r/templates"
+#> [1] "/github/home/.local/share/R/kquarto.r/templates"
 ```

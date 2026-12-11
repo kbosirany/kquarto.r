@@ -7,7 +7,7 @@ kept. Render then all the formats with
 `render_book(output_format = "all")`: the icon links to the PDF of the
 output folder.
 
-## Usage
+## Utilisation
 
 ``` r
 add_pdf_download(
@@ -41,18 +41,18 @@ add_pdf_download(
   overwritten. `NULL` uses a plain style (table of contents, numbered
   sections, A4).
 
-## Value
+## Valeur de retour
 
 The paths of the book folders, invisibly.
 
-## Details
+## Détails
 
 Interactive content (leaflet, plotly, DT, ...) has no PDF rendering:
 show it only in the HTML with
 `::: {.content-visible when-format="html"}` and give a static version
 for the PDF.
 
-## Examples
+## Exemples
 
 ``` r
 tmp <- tempfile()

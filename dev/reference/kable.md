@@ -4,7 +4,7 @@ Renders a data frame as a styled, scrollable table in HTML output, and
 as a plain full table in PDF output (Typst, LaTeX) or any other format.
 It is meant to be called from the chunks of the chapters of a book.
 
-## Usage
+## Utilisation
 
 ``` r
 kable(
@@ -35,11 +35,11 @@ kable(
 
   Height of the scroll box in HTML output, e.g. `"300px"`.
 
-## Value
+## Valeur de retour
 
 A `knitr_kable` object.
 
-## Details
+## Détails
 
 Outside HTML the whole table is written: a Markdown table (converted by
 Quarto, so it works with Typst, Word, ...) or, in LaTeX output, a
@@ -49,7 +49,7 @@ The HTML table needs the package kableExtra, which kquarto.r does not
 install: add it to the dependencies of the project whose books call
 `kable()`.
 
-## Examples
+## Exemples
 
 ``` r
 kable(head(iris), is_html_output = FALSE)

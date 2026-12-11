@@ -8,7 +8,7 @@ their own templates (see
 and are rendered with
 [`render_presentation()`](https://kbosirany.github.io/kquarto.r/dev/reference/render_presentation.md).
 
-## Usage
+## Utilisation
 
 ``` r
 create_presentation(
@@ -73,11 +73,11 @@ create_presentation(
 
   Whether to replace the slides of an existing presentation.
 
-## Value
+## Valeur de retour
 
 The paths of the `.qmd` files, invisibly.
 
-## Examples
+## Exemples
 
 ``` r
 tmp <- tempfile()

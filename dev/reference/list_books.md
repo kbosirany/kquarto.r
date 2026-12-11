@@ -2,7 +2,7 @@
 
 List the Quarto books of a folder
 
-## Usage
+## Utilisation
 
 ``` r
 list_books(path_reports = "reports", recursive = FALSE)
@@ -25,12 +25,12 @@ list_books(path_reports = "reports", recursive = FALSE)
   nor added to the navbar, e.g. a draft (render it with
   `render_book("_draft")`).
 
-## Value
+## Valeur de retour
 
 The names (relative to `path_reports`) of the folders containing a
 `_quarto.yml` of type `book`.
 
-## Examples
+## Exemples
 
 ``` r
 tmp <- tempfile()

@@ -2,7 +2,7 @@
 
 Default chapter file prefix for a language
 
-## Usage
+## Utilisation
 
 ``` r
 chapter_prefix(lang)
@@ -14,11 +14,11 @@ chapter_prefix(lang)
 
   A language code such as `"fr"`, `"fr-FR"` or `"en"`.
 
-## Value
+## Valeur de retour
 
 `"chapitre"` for French, `"chapter"` otherwise.
 
-## Examples
+## Exemples
 
 ``` r
 chapter_prefix("fr-FR")

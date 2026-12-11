@@ -12,7 +12,7 @@ logos, ...). A template can reuse the files of a shared charter with
 `templates/` in the package): they are copied into each presentation,
 and into user templates created from it.
 
-## Usage
+## Utilisation
 
 ``` r
 create_template_presentation(
@@ -54,23 +54,23 @@ remove_template_presentation(name)
 
   Names of other packages whose templates are listed too.
 
-## Value
+## Valeur de retour
 
 `create_template_presentation()` returns the path of the template
 folder, invisibly. `list_templates_presentation()` returns a data frame
 with the template `name`, its `source` and its `path`.
 `remove_template_presentation()` returns `TRUE` invisibly.
 
-## Examples
+## Exemples
 
 ``` r
 old <- options(kquarto.r.template_dir = tempfile())
 list_templates_presentation()
 #>                   name  source
 #> 1 default-presentation package
-#>                                                                                path
-#> 1 /tmp/Rtmp8qhOEr/temp_libpath1db962a60124/kquarto.r/templates/default-presentation
+#>                                                                     path
+#> 1 /usr/local/lib/R/site-library/kquarto.r/templates/default-presentation
 create_template_presentation("ma_charte")
-#> Template 'ma_charte' created in: /tmp/Rtmp8qhOEr/file1db9c52ceb6/ma_charte
+#> Template 'ma_charte' created in: /tmp/RtmpmziW5V/filee876a1c281/ma_charte
 options(old)
 ```

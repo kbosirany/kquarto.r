@@ -9,7 +9,7 @@ time as the others (e.g. a matrix of CI jobs). A last job then builds
 the site with
 `build_site(render_reports = FALSE, render_presentations = FALSE, check_rendered = TRUE)`.
 
-## Usage
+## Utilisation
 
 ``` r
 render_site_item(
@@ -58,12 +58,12 @@ render_site_item(
   Whether to remove the previous output of the item in the site before
   rendering.
 
-## Value
+## Valeur de retour
 
 The folder of the item in the site, invisibly (`NULL` if the item does
 not exist).
 
-## Details
+## Détails
 
 The HTML is always rendered, like in
 [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md),
@@ -71,7 +71,7 @@ and so are the formats of `output_format` that the item declares. The
 site of a development version (pkgdown `development: mode`, or the
 environment variable `PKGDOWN_DEV_MODE`) is `<path_site>/dev`.
 
-## Examples
+## Exemples
 
 ``` r
 if (FALSE) { # \dontrun{

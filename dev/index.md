@@ -23,7 +23,6 @@ package](#templates-livr%C3%A9s-par-un-autre-package)).
 ## Installation
 
 ``` r
-
 # install.packages("pak")
 pak::pak("kbosirany/kquarto.r")
 ```
@@ -33,7 +32,6 @@ Il faut aussi [Quarto](https://quarto.org).
 ## Utilisation
 
 ``` r
-
 library(kquarto.r)
 
 # Créer deux rapports avec un _quarto.yml rempli, dans reports/ (argument
@@ -68,7 +66,6 @@ Les templates produisent du HTML. Pour obtenir aussi un PDF, ajouter un
 format avec `formats` :
 
 ``` r
-
 # PDF avec Typst (fourni avec Quarto ; Chrome ou Chromium et webshot2
 # seulement si le livre contient des widgets)
 create_book("rapport", author = "Kevin Orlando",
@@ -103,7 +100,6 @@ Les éléments interactifs doivent être pensés pour les deux formats :
 ## Site pkgdown
 
 ``` r
-
 # Rendre les books de reports/ dans public/reports/, les ajouter à la
 # barre de navigation (_pkgdown.yml) puis construire le site pkgdown
 build_site()
@@ -133,7 +129,6 @@ l’exige pas. C’est la place d’un brouillon ou d’une présentation
 ponctuelle, rendue à la main :
 
 ``` r
-
 create_presentation("_seminaire-interne")
 render_presentation("_seminaire-interne")
 ```
@@ -146,7 +141,6 @@ CI (en parallèle, avec des logs séparés),
 rend un élément dans le dossier du site :
 
 ``` r
-
 # ce que lance chaque job `render`, un par élément
 render_site_item("reports/01_mon_livre")
 
@@ -182,7 +176,6 @@ le `type` (`book` par défaut, ou `presentation`), et chaque fonction de
 liste ne montre que son type.
 
 ``` r
-
 create_presentation(
   "seminaire",
   title = "Mon séminaire",
@@ -230,7 +223,6 @@ en reçoit une copie et reste autonome.
 ## Templates
 
 ``` r
-
 # Enregistrer un rapport déjà configuré comme template réutilisable
 create_template_book("mon_template", from = "rapport_technique")
 list_templates_book()
@@ -251,7 +243,6 @@ dans `inst/templates/<nom>/`, et les fichiers qu’ils partagent dans
 `inst/shared/<nom>/` :
 
 ``` r
-
 # Depuis la racine de ce package
 create_template_book("charte", dir = "inst/templates")
 

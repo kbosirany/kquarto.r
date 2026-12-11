@@ -7,7 +7,7 @@ and builds the site with
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html)
 in `path_site`.
 
-## Usage
+## Utilisation
 
 ``` r
 build_site(
@@ -109,19 +109,19 @@ build_site(
   Other arguments passed to
   [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html).
 
-## Value
+## Valeur de retour
 
 The result of
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html),
 invisibly.
 
-## Details
+## Détails
 
 The site of a development version (pkgdown `development: mode`) is
 written by pkgdown in `<path_site>/dev`: the books and the presentations
 go there too, so that the links of its navbar work.
 
-## Examples
+## Exemples
 
 ``` r
 if (FALSE) { # \dontrun{

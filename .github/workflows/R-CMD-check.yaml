@@ -6,6 +6,9 @@
 # Ubuntu runs in the image of the Dockerfile (R and Quarto); macOS and
 # Windows install the Quarto version of the Dockerfile. No R devel nor
 # oldrel (`r: '[]'`): the devel job took 24 minutes (#3).
+#
+# Two calls of r-check, so that macOS and Windows start at once instead of
+# waiting for the build of the image, which only Ubuntu needs (#3).
 on:
   push:
     branches: [main, dev]
@@ -16,16 +19,26 @@ name: R-CMD-check
 permissions: read-all
 
 jobs:
+  # macOS and Windows, on the runners
+  check:
+    # TODO(#3): @v1.2.0 once kbosirany/kworkflows#11 is released
+    uses: kbosirany/kworkflows/.github/workflows/r-check.yaml@11-quarto-of-dockerfile
+    with:
+      os: '["macos-latest", "windows-latest"]'
+      r: '[]'
+
+  # Ubuntu, in the image of the Dockerfile
   image:
     uses: kbosirany/kworkflows/.github/workflows/r-image.yaml@v1.1.0
     permissions:
       contents: read
       packages: write
 
-  check:
+  check-image:
     needs: image
     # TODO(#3): @v1.2.0 once kbosirany/kworkflows#11 is released
     uses: kbosirany/kworkflows/.github/workflows/r-check.yaml@11-quarto-of-dockerfile
     with:
-      image: ${{ needs.image.outputs.image }}
+      os: '["ubuntu-latest"]'
       r: '[]'
+      image: ${{ needs.image.outputs.image }}

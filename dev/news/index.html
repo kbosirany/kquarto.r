@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kquarto.r</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Version en développement">0.8.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Version en développement">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -35,7 +35,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="kquartor-development-version">kquarto.r (development version)<a class="anchor" aria-label="anchor" href="#kquartor-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.0" id="kquartor-010">kquarto.r 0.1.0<a class="anchor" aria-label="anchor" href="#kquartor-010"></a></h2>
 <ul><li>
 <code><a href="../reference/build_site_ci.html">build_site_ci()</a></code> construit le site pkgdown dans un job de CI : elle lit <code>KPKG_DEST</code>, <code>KPKG_OUTPUT_FORMAT</code>, <code>KPKG_RENDERED</code> et <code>CI_PAGES_URL</code>, que chaque <code>dev/build_site.R</code> relisait à sa façon. Le script d’un package se réduit à <code><a href="../reference/build_site_ci.html">kquarto.r::build_site_ci()</a></code> (<a href="https://github.com/kbosirany/kquarto.r/issues/9" class="external-link">#9</a>).</li>
 <li>Workflow GitHub réutilisable <code>quarto-render</code> : chaque livre et chaque présentation est rendu dans son propre job, en parallèle, puis <code>r-pkgdown</code> de kpkg.r (entrée <code>rendered</code>, kpkg.r#29) construit le site sans les rendre à nouveau. Équivalent du composant GitLab de <code>quarto.r</code>. La CI de kquarto.r l’exerce sur un livre de démonstration (<code>reports/</code>), publié sur son site (<a href="https://github.com/kbosirany/kquarto.r/issues/9" class="external-link">#9</a>).</li>

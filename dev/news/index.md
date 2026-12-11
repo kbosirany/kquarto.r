@@ -1,6 +1,6 @@
 # Changements
 
-## kquarto.r (development version)
+## kquarto.r 0.1.0
 
 - [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site_ci.md)
   construit le site pkgdown dans un job de CI : elle lit `KPKG_DEST`,

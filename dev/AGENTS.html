@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">kquarto.r</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Version en développement">0.8.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Version en développement">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -51,6 +51,7 @@
 <div class="section level2">
 <h2 id="décisions-en-vigueur">Décisions en vigueur<a class="anchor" aria-label="anchor" href="#d%C3%A9cisions-en-vigueur"></a></h2>
 <ul><li>2026-12-11 (#1) : <code>kquarto.r</code> est le cœur, sur GitHub, indépendant d’INRAE ; <code>quarto.r</code> en dépend, jamais l’inverse. Import en un commit depuis <code>quarto.r@0825fc3</code> (l’historique reste sur la forge). Licence AGPL (&gt;= 3), comme <code>quarto.r</code> : un fork sous la même licence ne demande pas de relicencier. Revient sur la décision du 2026-12-05 de <code>quarto.r</code> (suppression de <code>kquarto.r</code>).</li>
+<li>2026-12-11 : première version publiée 0.1.0 ; la numérotation repart de zéro, sans suivre celle de <code>quarto.r</code> (0.8.0 à l’import).</li>
 <li>Une charte s’ajoute par un autre package : <code>inst/templates/&lt;nom&gt;/</code>, fichiers communs dans <code>inst/shared/&lt;nom&gt;/</code> (<code>shared: &lt;nom&gt;</code> dans <code>template.yml</code>), template par défaut par l’option <code>kquarto.r.template</code>. Les tests l’exercent avec le template neutre de <code>tests/testthat/fixtures/</code>.</li>
 <li>Un dossier de <code>reports/</code> ou <code>presentations/</code> dont le nom commence par <code>_</code> ou <code>.</code> n’est pas publié (règle de Quarto) ; le filtre est dans <code><a href="reference/list_books.html">list_books()</a></code> et <code><a href="reference/list_presentations.html">list_presentations()</a></code>.</li>
 <li>2026-12-11 (#3, #7, #9) : la CI vient de kpkg.r (<code>use_kpkg_docker()</code>, <code>use_kpkg_github()</code>, kpkg.r 0.8.0) et appelle ses workflows réutilisables. Check sous R release seulement : un workflow <code>CI</code> (image puis check Ubuntu et site dedans), macOS et Windows dans <code>R-CMD-check-os</code> sur <code>main</code> et <code>dev</code>. Pas de couverture (pas de secret Codecov). Le <code>Dockerfile</code> (R, Quarto, dépendances) fixe la version de Quarto de tous les jobs (<code>ARG QUARTO_VERSION</code>). Écarté : des images macOS et Windows (les conteneurs de job exigent un runner Linux).</li>

@@ -15,6 +15,10 @@
   le composant GitLab `quarto-render` ni l'image Docker, qui restent dans
   `quarto.r`. Les options deviennent `kquarto.r.*` et le dossier des
   templates utilisateur `tools::R_user_dir("kquarto.r", "data")` (#1).
-* CI : les workflows réutilisables de kpkg.r 0.3.0 (#3, #7). Check
-  sous R release (macOS, Windows, Ubuntu dans l'image du `Dockerfile`),
-  avec la même version de Quarto partout (#3).
+* CI : les workflows réutilisables de kpkg.r 0.8.0 (#3, #7, #9). Un seul
+  workflow, `CI` : l'image du `Dockerfile` (R, Quarto, dépendances), puis
+  le check Ubuntu et le site dedans, le livre de démonstration rendu à
+  part. macOS et Windows dans `R-CMD-check-os`, sur `main` et `dev`
+  seulement, avec la même version de Quarto. `image-cleanup` nettoie
+  ghcr.io chaque semaine ; `.devcontainer` ouvre le package dans l'image,
+  pour tester avant un push.

@@ -13,3 +13,5 @@
 ^reports$
 ^reports$
 ^dev$
+^\.dockerignore$
+^\.devcontainer$

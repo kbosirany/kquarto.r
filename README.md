@@ -1,10 +1,10 @@
 # kquarto.r
 
 <!-- badges: start -->
-[![R-CMD-check][check-badge]][check]
+[![CI][check-badge]][check]
 
-[check-badge]: https://github.com/kbosirany/kquarto.r/actions/workflows/R-CMD-check.yaml/badge.svg
-[check]: https://github.com/kbosirany/kquarto.r/actions/workflows/R-CMD-check.yaml
+[check-badge]: https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml/badge.svg
+[check]: https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml
 <!-- badges: end -->
 
 Rédiger des rapports (*books* Quarto) et des présentations (revealjs) dans

@@ -8,7 +8,7 @@
 ## Citation
 
 Source :
-[`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/v0.1.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/main/DESCRIPTION)
 
 Orlando KB (2026). *kquarto.r: Create, Render and Publish 'Quarto' Books
 and Presentations in a 'pkgdown' Site*. R package version 0.1.0,

@@ -47,5 +47,5 @@ list_templates_book()
 #>      name  source
 #> 1 default package
 #>                                                                   path
-#> 1 /tmp/RtmpWX7afm/temp_libpath1cdd3bb26e19/kquarto.r/templates/default
+#> 1 /tmp/RtmpJYHpsh/temp_libpath1da070eedcae/kquarto.r/templates/default
 ```

@@ -1,0 +1,15 @@
+---
+title: "Titre de la présentation"
+author: "Auteur"
+lang: fr
+format:
+  revealjs:
+    theme:
+      - simple
+      - charte.scss
+    slide-number: c
+---
+
+## Introduction
+
+- Premier point

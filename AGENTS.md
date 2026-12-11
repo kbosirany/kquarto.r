@@ -36,6 +36,8 @@ rendu.
   AGPL (>= 3), comme `quarto.r` : un fork sous la même licence ne demande
   pas de relicencier. Revient sur la décision du 2026-12-05 de `quarto.r`
   (suppression de `kquarto.r`).
+- 2026-12-11 : première version publiée 0.1.0 ; la numérotation repart
+  de zéro, sans suivre celle de `quarto.r` (0.8.0 à l'import).
 - Une charte s'ajoute par un autre package : `inst/templates/<nom>/`,
   fichiers communs dans `inst/shared/<nom>/` (`shared: <nom>` dans
   `template.yml`), template par défaut par l'option `kquarto.r.template`.

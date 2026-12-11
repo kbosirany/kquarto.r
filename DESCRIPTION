@@ -2,7 +2,7 @@ Package: kquarto.r
 Type: Package
 Title: Create, Render and Publish 'Quarto' Books and Presentations in a
     'pkgdown' Site
-Version: 0.8.0.9000
+Version: 0.1.0
 Authors@R: c(
     person(
       given = c("Kevin", "Bosirany"),

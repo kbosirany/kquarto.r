@@ -1,0 +1,14 @@
+project:
+  type: book
+  output-dir: _book
+book:
+  title: Démonstration
+  chapters:
+  - index.qmd
+  - chapitre_01_un-tableau.qmd
+lang: fr
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true

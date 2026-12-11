@@ -53,6 +53,15 @@ rendu.
   version de Quarto de tous les jobs (`ARG QUARTO_VERSION`,
   kbosirany/kworkflows#11). Écarté : des images macOS et Windows (les
   conteneurs de job exigent un runner Linux).
+- 2026-12-11 (#9) : le workflow réutilisable
+  `.github/workflows/quarto-render.yaml` rend chaque livre et présentation
+  dans son job, appelé au tag de kquarto.r (même version que
+  `render_site_item()`, comme `quarto-render` de `quarto.r`) ; `r-pkgdown`
+  de kpkg.r reçoit les rendus (`rendered`, kbosirany/kpkg.r#29). Fait
+  avant qu'un projet GitHub en ait besoin : il reste exercé par le livre
+  de démonstration `reports/01_demo_fr`, à garder. `items` se tient à la
+  main. `build_site_ci()` lit le contrat de la CI pour les
+  `dev/build_site.R`.
 
 ## Périmètre
 

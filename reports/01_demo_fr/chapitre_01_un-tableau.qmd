@@ -1,0 +1,15 @@
+# Un tableau
+
+```{r}
+#| label: setup
+#| include: false
+kquarto.r::source_report_setup("01_demo_fr")
+```
+
+
+Un chapitre exécute du code R et appelle les fonctions du package, ici
+`kquarto.r::kable()` :
+
+```{r}
+kquarto.r::kable(head(mtcars[, 1:4]), title = "Premières lignes de mtcars")
+```

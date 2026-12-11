@@ -1,5 +1,15 @@
 # kquarto.r (development version)
 
+* `build_site_ci()` construit le site pkgdown dans un job de CI : elle lit
+  `KPKG_DEST`, `KPKG_OUTPUT_FORMAT`, `KPKG_RENDERED` et `CI_PAGES_URL`, que
+  chaque `dev/build_site.R` relisait à sa façon. Le script d'un package se
+  réduit à `kquarto.r::build_site_ci()` (#9).
+* Workflow GitHub réutilisable `quarto-render` : chaque livre et chaque
+  présentation est rendu dans son propre job, en parallèle, puis
+  `r-pkgdown` de kpkg.r (entrée `rendered`, kpkg.r#29) construit le site
+  sans les rendre à nouveau. Équivalent du composant GitLab de `quarto.r`.
+  La CI de kquarto.r l'exerce sur un livre de démonstration (`reports/`),
+  publié sur son site (#9).
 * Premier import : le cœur de `quarto.r` 0.8.0 (forge INRAE,
   `umr-g-eau/quarto.r@0825fc3`), sans la charte INRAE, le template pkgdown,
   le composant GitLab `quarto-render` ni l'image Docker, qui restent dans

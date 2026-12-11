@@ -33,6 +33,7 @@ reference:
   - title: Site pkgdown
     contents:
       - build_site
+      - build_site_ci
       - render_site_item
       - update_pkgdown_yml
   - title: Templates

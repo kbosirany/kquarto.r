@@ -96,7 +96,8 @@ build_site <- function(path_reports = "reports",
     if (length(missing) > 0) {
       stop(
         "Not rendered in the site: ", paste(missing, collapse = ", "),
-        ". Add them to the `items` of the component `quarto-render`.",
+        ". Add them to the `items` of `quarto-render` (GitLab component ",
+        "or GitHub workflow).",
         call. = FALSE
       )
     }

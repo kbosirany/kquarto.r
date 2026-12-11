@@ -1,8 +1,12 @@
-# Template kpkg.r 0.3.0: github/pkgdown.yaml
+# Template kpkg.r 0.3.0: github/pkgdown.yaml, adapted (#9)
 # pkgdown site on the gh-pages branch, main at the root and dev in /dev: the
 # reusable workflow r-pkgdown of https://github.com/kbosirany/kpkg.r. It
-# runs dev/build_site.R when the package has it (folder of the site:
-# KPKG_DEST), else pkgdown::build_site().
+# runs dev/build_site.R (folder of the site: KPKG_DEST).
+#
+# The books of `reports/` are rendered before, one job by book, by the
+# workflow quarto-render of this package, at the same commit (`./`): the
+# CI of kquarto.r tests it on its demonstration book (#9). r-pkgdown
+# receives them (`rendered`, kpkg.r#29) and does not render them again.
 on:
   push:
     branches: [main, dev]
@@ -16,8 +20,18 @@ name: pkgdown
 permissions: read-all
 
 jobs:
+  render:
+    uses: ./.github/workflows/quarto-render.yaml
+    with:
+      # Kept by hand: a book missing here stops the job `pkgdown`
+      items: '["reports/01_demo_fr"]'
+
   pkgdown:
-    uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@v0.3.0
+    needs: render
+    # TODO(#9): v0.5.0 once kpkg.r#29 is released, before merging #9
+    uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@29-rendered-artifacts
+    with:
+      rendered: true
     # To push the site to the gh-pages branch
     permissions:
       contents: write

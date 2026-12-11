@@ -1,0 +1,19 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Titre du rapport"
+  chapters:
+    - index.qmd
+  sidebar:
+    logo: images/logo.png
+
+lang: fr
+
+format:
+  html:
+    theme:
+      - cosmo
+      - charte.scss
+    toc: true

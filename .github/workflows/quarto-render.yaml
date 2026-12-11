@@ -1,0 +1,120 @@
+# Quarto books and presentations of a package rendered in its pkgdown site,
+# one job by item, at the same time (matrix). The GitHub equivalent of the
+# GitLab component quarto-render of quarto.r (forge INRAE).
+#
+# Called before the reusable workflow r-pkgdown of kpkg.r (>= 0.5.0), which
+# builds the site without rendering them again (input `rendered`):
+#   jobs:
+#     render:
+#       uses: kbosirany/kquarto.r/.github/workflows/quarto-render.yaml@<tag>
+#       with:
+#         items: '["reports/01_first_fr", "presentations/seminar"]'
+#     pkgdown:
+#       needs: render
+#       uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@<tag>
+#       with:
+#         rendered: true
+#       permissions:
+#         contents: write
+# The tag of kquarto.r is the version of render_site_item() that the jobs
+# call: use the version of kquarto.r that the package installs.
+#
+# Contract with r-pkgdown (kpkg.r#29): each job renders its item in
+# KPKG_DEST (`docs`, `docs/dev` on dev: PKGDOWN_DEV_MODE) and uploads the
+# content of `docs` as the artifact `render-<item>`. The script
+# dev/build_site.R of the package must not render them again:
+# kquarto.r::build_site_ci() reads KPKG_RENDERED.
+#
+# `items` is kept by hand, as on GitLab (quarto.r#22): an item missing from
+# it is not rendered, and build_site_ci() then stops the site job. An item
+# that is not on the branch is skipped (the list can hold the items of main
+# and dev).
+on:
+  workflow_call:
+    inputs:
+      items:
+        type: string
+        required: true
+        description: >-
+          Folders of the books and presentations to render, as a JSON
+          array, e.g. '["reports/01_first_fr", "presentations/seminar"]'.
+      image:
+        type: string
+        default: ""
+        description: >-
+          Image of the jobs (output of r-image of kpkg.r). Empty: the
+          runner, with R, pandoc and Quarto set up by the actions.
+      output_format:
+        type: string
+        default: ""
+        description: >-
+          Formats rendered in addition to the HTML, separated by commas,
+          e.g. "typst,beamer" (KPKG_OUTPUT_FORMAT).
+
+name: quarto-render
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ inputs.image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    strategy:
+      # One slow or broken item does not cancel the others
+      fail-fast: false
+      matrix:
+        item: ${{ fromJSON(inputs.items) }}
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      ITEM: ${{ matrix.item }}
+      KPKG_DEST: docs
+      KPKG_OUTPUT_FORMAT: ${{ inputs.output_format }}
+      # Same value as in r-pkgdown, so that the item lands in its site
+      PKGDOWN_DEV_MODE: ${{ github.ref_name == 'dev' && 'devel' || 'release' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-pandoc@v2
+        if: inputs.image == ''
+
+      - uses: r-lib/actions/setup-r@v2
+        if: inputs.image == ''
+        with:
+          use-public-rspm: true
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        if: inputs.image == ''
+
+      # The package of the branch, loaded by the chapters, and the packages
+      # they use (Suggests). pkgdown gives the folder of the site.
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::pkgdown, local::.
+          needs: website
+
+      - name: Render the item in the site
+        run: |
+          formats <- trimws(strsplit(Sys.getenv("KPKG_OUTPUT_FORMAT"), ",")[[1]])
+          formats <- formats[nzchar(formats)]
+          kquarto.r::render_site_item(
+            Sys.getenv("ITEM"),
+            path_site = Sys.getenv("KPKG_DEST"),
+            output_format = if (length(formats)) formats
+          )
+        shell: Rscript {0}
+
+      # An artifact name holds no `/`: reports/a_fr gives render-reports-a_fr
+      - name: Name of the artifact
+        id: artifact
+        run: echo "name=render-$(echo "$ITEM" | tr '/' '-')" >> "$GITHUB_OUTPUT"
+        shell: bash
+
+      # Nothing to upload when the item is not on the branch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: docs
+          if-no-files-found: ignore
+          retention-days: 1

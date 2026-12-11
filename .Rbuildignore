@@ -1,0 +1,17 @@
+^kquarto\.r\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^\.lintr$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^README\.Rmd$
+^\.github$
+^AGENTS\.md$
+^CLAUDE\.md$
+^Dockerfile$
+^reports$
+^reports$
+^dev$
+^\.dockerignore$
+^\.devcontainer$

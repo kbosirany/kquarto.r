@@ -44,9 +44,11 @@ rendu.
 - Un dossier de `reports/` ou `presentations/` dont le nom commence par
   `_` ou `.` n'est pas publié (règle de Quarto) ; le filtre est dans
   `list_books()` et `list_presentations()`.
-- 2026-12-11 (#3) : la CI vient de kpkg.r (`use_kpkg_github()`) et
-  appelle kbosirany/kworkflows. Check sous R release seulement (macOS,
-  Windows, Ubuntu) : le job R devel prenait 24 min ; ni devel ni oldrel.
+- 2026-12-11 (#3, #7) : la CI vient de kpkg.r (`use_kpkg_github()`) et
+  appelle ses workflows réutilisables (kpkg.r 0.3.0, autrefois
+  kbosirany/kworkflows : kbosirany/kpkg.r#17). Check sous R release
+  seulement (macOS, Windows, Ubuntu) : le job R devel prenait 24 min ; ni
+  devel ni oldrel.
   Le `Dockerfile` (R, Quarto) sert au check Ubuntu (`r-image`) et fixe la
   version de Quarto de tous les jobs (`ARG QUARTO_VERSION`,
   kbosirany/kworkflows#11). Écarté : des images macOS et Windows (les

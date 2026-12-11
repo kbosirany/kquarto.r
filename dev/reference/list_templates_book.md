@@ -44,6 +44,8 @@ or in a user's `.Rprofile`):
 
 ``` r
 list_templates_book()
-#>      name  source                                                        path
-#> 1 default package /home/runner/work/_temp/Library/kquarto.r/templates/default
+#>      name  source
+#> 1 default package
+#>                                                                   path
+#> 1 /tmp/RtmpWX7afm/temp_libpath1cdd3bb26e19/kquarto.r/templates/default
 ```

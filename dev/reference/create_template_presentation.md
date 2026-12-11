@@ -68,9 +68,9 @@ old <- options(kquarto.r.template_dir = tempfile())
 list_templates_presentation()
 #>                   name  source
 #> 1 default-presentation package
-#>                                                                       path
-#> 1 /home/runner/work/_temp/Library/kquarto.r/templates/default-presentation
+#>                                                                                path
+#> 1 /tmp/RtmpWX7afm/temp_libpath1cdd3bb26e19/kquarto.r/templates/default-presentation
 create_template_presentation("ma_charte")
-#> Template 'ma_charte' created in: /tmp/RtmpMcA53K/file1df13c05b3c3/ma_charte
+#> Template 'ma_charte' created in: /tmp/RtmpWX7afm/file1cdd58225bed/ma_charte
 options(old)
 ```

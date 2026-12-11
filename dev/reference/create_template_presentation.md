@@ -69,8 +69,8 @@ list_templates_presentation()
 #>                   name  source
 #> 1 default-presentation package
 #>                                                                                path
-#> 1 /tmp/RtmpJYHpsh/temp_libpath1da070eedcae/kquarto.r/templates/default-presentation
+#> 1 /tmp/Rtmp8qhOEr/temp_libpath1db962a60124/kquarto.r/templates/default-presentation
 create_template_presentation("ma_charte")
-#> Template 'ma_charte' created in: /tmp/RtmpJYHpsh/file1da04061c0d1/ma_charte
+#> Template 'ma_charte' created in: /tmp/Rtmp8qhOEr/file1db9c52ceb6/ma_charte
 options(old)
 ```

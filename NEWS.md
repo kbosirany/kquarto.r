@@ -1,5 +1,8 @@
 # kquarto.r (development version)
 
+* Le workflow `quarto-render` passe à `upload-artifact@v7`, sur Node 24 :
+  GitHub retire Node 20 des runners. CI de kpkg.r 0.9.0 (#14).
+
 # kquarto.r 0.1.0
 
 * `build_site_ci()` construit le site pkgdown dans un job de CI : elle lit

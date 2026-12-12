@@ -51,7 +51,7 @@ de rendu.
   et
   [`list_presentations()`](https://kbosirany.github.io/kquarto.r/dev/reference/list_presentations.md).
 - 2026-12-11 (#3, \#7, \#9) : la CI vient de kpkg.r
-  (`use_kpkg_docker()`, `use_kpkg_github()`, kpkg.r 0.8.0) et appelle
+  (`use_kpkg_docker()`, `use_kpkg_github()`, kpkg.r 0.9.0) et appelle
   ses workflows réutilisables. Check sous R release seulement : un
   workflow `CI` (image puis check Ubuntu et site dedans), macOS et
   Windows dans `R-CMD-check-os` sur `main` et `dev`. Pas de couverture

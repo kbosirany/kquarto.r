@@ -255,8 +255,9 @@ Pour en faire le template par défaut :
 `options(kquarto.r.template = "monpkg::charte")`, par exemple dans le
 `.onLoad()` du package ou dans le `.Rprofile`.
 
-C’est ainsi que `quarto.r` (forge INRAE) ajoute la charte INRAE à
-`kquarto.r`.
+C’est ainsi que
+[kquarto.r.inrae](https://forge.inrae.fr/kevin.orlando/kquarto.r.inrae)
+ajoute la charte INRAE à `kquarto.r`.
 
 # Index du paquet
 

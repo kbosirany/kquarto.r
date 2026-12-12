@@ -23,21 +23,30 @@ de rendu.
 
 ## Dépendants
 
-- `quarto.r` (forge INRAE, `umr-g-eau/quarto.r`) : charte INRAE
-  (templates `inrae*`, template pkgdown), composant GitLab
-  `quarto-render` et image de base des projets INRAE. Il importe et
-  ré-exporte `kquarto.r` : ses projets appellent `quarto.r::kable()`,
-  `quarto.r::source_report_setup()`, `quarto.r::build_site()`… Un
-  changement cassant ici les atteint.
+- `kquarto.r.inrae` (forge INRAE, `kevin.orlando/kquarto.r.inrae`) :
+  charte INRAE (templates `inrae*`), composant GitLab `quarto-render` et
+  image de base des projets INRAE. Il importe `kquarto.r` sans rien
+  ré-exporter : ses projets et son composant appellent
+  [`kquarto.r::kable()`](https://kbosirany.github.io/kquarto.r/dev/reference/kable.md),
+  [`kquarto.r::render_site_item()`](https://kbosirany.github.io/kquarto.r/dev/reference/render_site_item.md),
+  [`kquarto.r::build_site_ci()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site_ci.md)…
+  Un changement cassant ici les atteint.
+
+`quarto.r` (`umr-g-eau/quarto.r`), d’où vient ce code, n’est pas un
+dépendant : c’est l’ancien package, dont les projets sont à migrer.
 
 ## Décisions en vigueur
 
 - 2026-12-11 (#1) : `kquarto.r` est le cœur, sur GitHub, indépendant
-  d’INRAE ; `quarto.r` en dépend, jamais l’inverse. Import en un commit
-  depuis `quarto.r@0825fc3` (l’historique reste sur la forge). Licence
-  AGPL (\>= 3), comme `quarto.r` : un fork sous la même licence ne
-  demande pas de relicencier. Revient sur la décision du 2026-12-05 de
-  `quarto.r` (suppression de `kquarto.r`).
+  d’INRAE ; la couche INRAE en dépend, jamais l’inverse. Import en un
+  commit depuis `quarto.r@0825fc3` (l’historique reste sur la forge).
+  Licence AGPL (\>= 3), comme `quarto.r` : un fork sous la même licence
+  ne demande pas de relicencier. Revient sur la décision du 2026-12-05
+  de `quarto.r` (suppression de `kquarto.r`).
+- 2026-12-12 (#16, kevin.orlando/kquarto.r.inrae#1) : la couche INRAE
+  est un nouveau package, `kquarto.r.inrae`, et non `quarto.r` comme
+  prévu le 2026-12-11 (#1). Pas de ré-export : le nom du package change,
+  donc les appels des projets changent de toute façon.
 - 2026-12-11 : première version publiée 0.1.0 ; la numérotation repart
   de zéro, sans suivre celle de `quarto.r` (0.8.0 à l’import).
 - Une charte s’ajoute par un autre package : `inst/templates/<nom>/`,
@@ -64,9 +73,10 @@ de rendu.
   présentation dans son job, appelé au tag de kquarto.r (même version
   que
   [`render_site_item()`](https://kbosirany.github.io/kquarto.r/dev/reference/render_site_item.md),
-  comme `quarto-render` de `quarto.r`) ; `r-pkgdown` de kpkg.r reçoit
-  les rendus (`rendered`, kbosirany/kpkg.r#29). Fait avant qu’un projet
-  GitHub en ait besoin : il reste exercé par le livre de démonstration
+  comme le composant `quarto-render` de `kquarto.r.inrae` : comparer les
+  deux quand l’un change) ; `r-pkgdown` de kpkg.r reçoit les rendus
+  (`rendered`, kbosirany/kpkg.r#29). Fait avant qu’un projet GitHub en
+  ait besoin : il reste exercé par le livre de démonstration
   `reports/01_demo_fr`, à garder. `items` se tient à la main.
   [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site_ci.md)
   lit le contrat de la CI pour les `dev/build_site.R`.
@@ -76,8 +86,8 @@ de rendu.
 [`kable()`](https://kbosirany.github.io/kquarto.r/dev/reference/kable.md)
 et
 [`source_report_setup()`](https://kbosirany.github.io/kquarto.r/dev/reference/source_report_setup.md)
-sont appelés dans les chapitres des projets (via `quarto.r`) : les
-retirer casserait leurs rapports.
+sont appelés dans les chapitres des projets : les retirer casserait
+leurs rapports.
 
 ## Conventions
 

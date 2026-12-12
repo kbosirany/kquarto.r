@@ -1,6 +1,6 @@
 # Quarto books and presentations of a package rendered in its pkgdown site,
 # one job by item, at the same time (matrix). The GitHub equivalent of the
-# GitLab component quarto-render of quarto.r (forge INRAE).
+# GitLab component quarto-render of kquarto.r.inrae (forge INRAE).
 #
 # Called before the reusable workflow r-pkgdown of kpkg.r (>= 0.5.0), which
 # builds the site without rendering them again (input `rendered`):

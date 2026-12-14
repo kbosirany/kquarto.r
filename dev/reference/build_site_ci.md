@@ -5,7 +5,8 @@ Calls
 with the arguments that the CI gives by environment variables, the
 contract of the site jobs of kpkg.r (`r-pkgdown`, GitHub) and
 kpkg.r.inrae (GitLab). The `dev/build_site.R` script of a package is
-then a call to this function.
+then a call to this function, see
+[`use_site_script()`](https://kbosirany.github.io/kquarto.r/dev/reference/use_site_script.md).
 
 ## Utilisation
 

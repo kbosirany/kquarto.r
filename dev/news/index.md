@@ -2,6 +2,17 @@
 
 ## kquarto.r (development version)
 
+- [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md)
+  retire du site les pages que pkgdown tire de `AGENTS.md` et de
+  `CLAUDE.md` (instructions des agents de code), ainsi que leurs entrées
+  dans la recherche et dans `sitemap.xml`. Les fichiers du package ne
+  sont pas modifiés
+  ([\#18](https://github.com/kbosirany/kquarto.r/issues/18)).
+- [`use_site_script()`](https://kbosirany.github.io/kquarto.r/dev/reference/use_site_script.md)
+  écrit `dev/build_site.R`, le script que la CI lance pour construire le
+  site : il installe le package et appelle
+  [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site_ci.md)
+  ([\#18](https://github.com/kbosirany/kquarto.r/issues/18)).
 - Le workflow `quarto-render` passe à `upload-artifact@v7`, sur Node 24
   : GitHub retire Node 20 des runners. CI de kpkg.r 0.9.0
   ([\#14](https://github.com/kbosirany/kquarto.r/issues/14)).

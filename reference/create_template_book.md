@@ -65,7 +65,7 @@ from another package" section of
 ``` r
 old <- options(kquarto.r.template_dir = tempfile())
 path <- create_template_book("mon_template")
-#> Template 'mon_template' created in: /tmp/Rtmp2tU3gS/filee91a56d21a/mon_template
+#> Template 'mon_template' created in: /tmp/RtmpL7wOHD/filee99ffbaec/mon_template
 list.files(path)
 #> [1] "_quarto.yml"  "index.qmd"    "pdf.yml"      "setup.R"      "template.yml"
 #> [6] "typst.yml"   
@@ -74,7 +74,7 @@ list_templates_book()
 #> 1 mon_template    user
 #> 2      default package
 #>                                                        path
-#> 1               /tmp/Rtmp2tU3gS/filee91a56d21a/mon_template
+#> 1                /tmp/RtmpL7wOHD/filee99ffbaec/mon_template
 #> 2 /usr/local/lib/R/site-library/kquarto.r/templates/default
 options(old)
 ```

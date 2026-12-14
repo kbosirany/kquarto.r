@@ -34,6 +34,7 @@ reference:
     contents:
       - build_site
       - build_site_ci
+      - use_site_script
       - render_site_item
       - update_pkgdown_yml
   - title: Templates

@@ -81,6 +81,10 @@ to the navbar (see \code{\link[=update_pkgdown_yml]{update_pkgdown_yml()}}) and 
 The site of a development version (pkgdown \code{development: mode}) is
 written by pkgdown in \verb{<path_site>/dev}: the books and the presentations
 go there too, so that the links of its navbar work.
+
+The pages that pkgdown makes of \code{AGENTS.md} and \code{CLAUDE.md}, the
+instructions of the coding agents, are removed from the site, its search
+index and its sitemap. The files of the package are not changed.
 }
 \examples{
 \dontrun{

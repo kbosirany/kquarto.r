@@ -121,6 +121,10 @@ jamais à pkgdown. Chaque format rejoue le code des chapitres : mettre
 les calculs lents en cache
 ([`saveRDS()`](https://rdrr.io/r/base/readRDS.html)).
 
+Les pages que pkgdown tire de `AGENTS.md` et de `CLAUDE.md`
+(instructions des agents de code) sont retirées du site, de sa recherche
+et de son `sitemap.xml`.
+
 Un dossier dont le nom commence par `_` (ou `.`) n’est pas publié, comme
 Quarto le fait dans un projet :
 [`build_site()`](https://kbosirany.github.io/kquarto.r/reference/build_site.md)
@@ -155,6 +159,11 @@ build_site(
 Le job de chaque élément récupère `<site>/<dossier>/<élément>/` en
 artefact, et le job du site les rassemble avant
 [`build_site()`](https://kbosirany.github.io/kquarto.r/reference/build_site.md).
+
+Ce job lance `dev/build_site.R`, que
+[`use_site_script()`](https://kbosirany.github.io/kquarto.r/reference/use_site_script.md)
+écrit dans le package. Le script sert aussi en local :
+`Rscript dev/build_site.R`.
 
 ### Noms qui existent aussi ailleurs
 
@@ -255,8 +264,9 @@ Pour en faire le template par défaut :
 `options(kquarto.r.template = "monpkg::charte")`, par exemple dans le
 `.onLoad()` du package ou dans le `.Rprofile`.
 
-C’est ainsi que `quarto.r` (forge INRAE) ajoute la charte INRAE à
-`kquarto.r`.
+C’est ainsi que
+[kquarto.r.inrae](https://forge.inrae.fr/kevin.orlando/kquarto.r.inrae)
+ajoute la charte INRAE à `kquarto.r`.
 
 # Index du paquet
 
@@ -300,6 +310,8 @@ C’est ainsi que `quarto.r` (forge INRAE) ajoute la charte INRAE à
   : Build a pkgdown site including the rendered books
 - [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/reference/build_site_ci.md)
   : Build the pkgdown site in a CI job
+- [`use_site_script()`](https://kbosirany.github.io/kquarto.r/reference/use_site_script.md)
+  : Add the script that builds the pkgdown site to a package
 - [`render_site_item()`](https://kbosirany.github.io/kquarto.r/reference/render_site_item.md)
   : Render one book or presentation in the folder of the pkgdown site
 - [`update_pkgdown_yml()`](https://kbosirany.github.io/kquarto.r/reference/update_pkgdown_yml.md)

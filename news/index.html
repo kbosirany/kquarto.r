@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kquarto.r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Dernière version publiée">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Dernière version publiée">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Activer la navigation">
@@ -31,9 +31,17 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changements</h1>
-      <small>Source : <a href="https://github.com/kbosirany/kquarto.r/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source : <a href="https://github.com/kbosirany/kquarto.r/blob/v0.2.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="kquartor-020">kquarto.r 0.2.0<a class="anchor" aria-label="anchor" href="#kquartor-020"></a></h2>
+<ul><li>
+<code><a href="../reference/build_site.html">build_site()</a></code> retire du site les pages que pkgdown tire de <code>AGENTS.md</code> et de <code>CLAUDE.md</code> (instructions des agents de code), ainsi que leurs entrées dans la recherche et dans <code>sitemap.xml</code>. Les fichiers du package ne sont pas modifiés (<a href="https://github.com/kbosirany/kquarto.r/issues/18" class="external-link">#18</a>).</li>
+<li>
+<code><a href="../reference/use_site_script.html">use_site_script()</a></code> écrit <code>dev/build_site.R</code>, le script que la CI lance pour construire le site : il installe le package et appelle <code><a href="../reference/build_site_ci.html">build_site_ci()</a></code> (<a href="https://github.com/kbosirany/kquarto.r/issues/18" class="external-link">#18</a>).</li>
+<li>Le workflow <code>quarto-render</code> passe à <code>upload-artifact@v7</code>, sur Node 24 : GitHub retire Node 20 des runners. CI de kpkg.r 0.9.0 (<a href="https://github.com/kbosirany/kquarto.r/issues/14" class="external-link">#14</a>).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="kquartor-010">kquarto.r 0.1.0<a class="anchor" aria-label="anchor" href="#kquartor-010"></a></h2>
 <ul><li>
@@ -42,7 +50,8 @@
 <li>Premier import : le cœur de <code>quarto.r</code> 0.8.0 (forge INRAE, <code>umr-g-eau/quarto.r@0825fc3</code>), sans la charte INRAE, le template pkgdown, le composant GitLab <code>quarto-render</code> ni l’image Docker, qui restent dans <code>quarto.r</code>. Les options deviennent <code>kquarto.r.*</code> et le dossier des templates utilisateur <code>tools::R_user_dir("kquarto.r", "data")</code> (<a href="https://github.com/kbosirany/kquarto.r/issues/1" class="external-link">#1</a>).</li>
 <li>CI : les workflows réutilisables de kpkg.r 0.8.0 (<a href="https://github.com/kbosirany/kquarto.r/issues/3" class="external-link">#3</a>, <a href="https://github.com/kbosirany/kquarto.r/issues/7" class="external-link">#7</a>, <a href="https://github.com/kbosirany/kquarto.r/issues/9" class="external-link">#9</a>). Un seul workflow, <code>CI</code> : l’image du <code>Dockerfile</code> (R, Quarto, dépendances), puis le check Ubuntu et le site dedans, le livre de démonstration rendu à part. macOS et Windows dans <code>R-CMD-check-os</code>, sur <code>main</code> et <code>dev</code> seulement, avec la même version de Quarto. <code>image-cleanup</code> nettoie ghcr.io chaque semaine ; <code>.devcontainer</code> ouvre le package dans l’image, pour tester avant un push.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table des matières"><h2>Sur cette page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

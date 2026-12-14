@@ -121,6 +121,10 @@ The site of a development version (pkgdown `development: mode`) is
 written by pkgdown in `<path_site>/dev`: the books and the presentations
 go there too, so that the links of its navbar work.
 
+The pages that pkgdown makes of `AGENTS.md` and `CLAUDE.md`, the
+instructions of the coding agents, are removed from the site, its search
+index and its sitemap. The files of the package are not changed.
+
 ## Exemples
 
 ``` r

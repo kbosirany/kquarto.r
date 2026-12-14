@@ -1,7 +1,5 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://kbosirany.github.io/kquarto.r/404.html</loc></url>
-<url><loc>https://kbosirany.github.io/kquarto.r/AGENTS.html</loc></url>
-<url><loc>https://kbosirany.github.io/kquarto.r/CLAUDE.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/LICENSE.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/articles/index.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/articles/kquarto.r.html</loc></url>
@@ -29,6 +27,7 @@
 <url><loc>https://kbosirany.github.io/kquarto.r/reference/source_report_setup.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/reference/template_dir.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/reference/update_pkgdown_yml.html</loc></url>
+<url><loc>https://kbosirany.github.io/kquarto.r/reference/use_site_script.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/reports/01_demo_fr/chapitre_01_un-tableau.html</loc></url>
 <url><loc>https://kbosirany.github.io/kquarto.r/reports/01_demo_fr/index.html</loc></url>
 </urlset>

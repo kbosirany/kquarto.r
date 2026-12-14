@@ -17,7 +17,7 @@ The result of \code{\link[=build_site]{build_site()}}, invisibly.
 Calls \code{\link[=build_site]{build_site()}} with the arguments that the CI gives by environment
 variables, the contract of the site jobs of kpkg.r (\code{r-pkgdown}, GitHub)
 and kpkg.r.inrae (GitLab). The \code{dev/build_site.R} script of a package is
-then a call to this function.
+then a call to this function, see \code{\link[=use_site_script]{use_site_script()}}.
 }
 \details{
 Environment variables, all optional (unset: the default of

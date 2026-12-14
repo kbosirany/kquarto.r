@@ -71,7 +71,8 @@ dépendant : c'est l'ancien package, dont les projets sont à migrer.
   avant qu'un projet GitHub en ait besoin : il reste exercé par le livre
   de démonstration `reports/01_demo_fr`, à garder. `items` se tient à la
   main. `build_site_ci()` lit le contrat de la CI pour les
-  `dev/build_site.R`.
+  `dev/build_site.R`, écrits par `use_site_script()` sans logique (#18).
+- 2026-12-14 (#18) : `build_site()` retire `AGENTS` et `CLAUDE` (local et CI).
 
 ## Périmètre
 

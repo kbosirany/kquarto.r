@@ -121,6 +121,10 @@ build_site(output_format = c("typst", "beamer"))
 `render_presentation()`, jamais à pkgdown. Chaque format rejoue le code des
 chapitres : mettre les calculs lents en cache (`saveRDS()`).
 
+Les pages que pkgdown tire de `AGENTS.md` et de `CLAUDE.md` (instructions
+des agents de code) sont retirées du site, de sa recherche et de son
+`sitemap.xml`.
+
 Un dossier dont le nom commence par `_` (ou `.`) n'est pas publié, comme
 Quarto le fait dans un projet : `build_site()` ne le rend pas, la barre de
 navigation ne le liste pas et la CI ne l'exige pas. C'est la place d'un
@@ -151,6 +155,9 @@ build_site(
 
 Le job de chaque élément récupère `<site>/<dossier>/<élément>/` en
 artefact, et le job du site les rassemble avant `build_site()`.
+
+Ce job lance `dev/build_site.R`, que `use_site_script()` écrit dans le
+package. Le script sert aussi en local : `Rscript dev/build_site.R`.
 
 ### Noms qui existent aussi ailleurs
 

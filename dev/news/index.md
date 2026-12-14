@@ -1,5 +1,7 @@
 # Changements
 
+## kquarto.r (development version)
+
 ## kquarto.r 0.2.0
 
 - [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md)

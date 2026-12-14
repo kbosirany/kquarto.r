@@ -22,20 +22,28 @@ rendu.
 
 ## Dépendants
 
-- `quarto.r` (forge INRAE, `umr-g-eau/quarto.r`) : charte INRAE (templates
-  `inrae*`, template pkgdown), composant GitLab `quarto-render` et image de
-  base des projets INRAE. Il importe et ré-exporte `kquarto.r` : ses
-  projets appellent `quarto.r::kable()`, `quarto.r::source_report_setup()`,
-  `quarto.r::build_site()`... Un changement cassant ici les atteint.
+- `kquarto.r.inrae` (forge INRAE, `kevin.orlando/kquarto.r.inrae`) : charte
+  INRAE (templates `inrae*`), composant GitLab `quarto-render` et image de
+  base des projets INRAE. Il importe `kquarto.r` sans rien ré-exporter : ses
+  projets et son composant appellent `kquarto.r::kable()`,
+  `kquarto.r::render_site_item()`, `kquarto.r::build_site_ci()`... Un
+  changement cassant ici les atteint.
+
+`quarto.r` (`umr-g-eau/quarto.r`), d'où vient ce code, n'est pas un
+dépendant : c'est l'ancien package, dont les projets sont à migrer.
 
 ## Décisions en vigueur
 
 - 2026-12-11 (#1) : `kquarto.r` est le cœur, sur GitHub, indépendant
-  d'INRAE ; `quarto.r` en dépend, jamais l'inverse. Import en un commit
+  d'INRAE ; la couche INRAE en dépend, jamais l'inverse. Import en un commit
   depuis `quarto.r@0825fc3` (l'historique reste sur la forge). Licence
   AGPL (>= 3), comme `quarto.r` : un fork sous la même licence ne demande
   pas de relicencier. Revient sur la décision du 2026-12-05 de `quarto.r`
   (suppression de `kquarto.r`).
+- 2026-12-12 (#16, kevin.orlando/kquarto.r.inrae#1) : la couche INRAE est un
+  nouveau package, `kquarto.r.inrae`, et non `quarto.r` comme prévu le
+  2026-12-11 (#1). Pas de ré-export : le nom du package change, donc les
+  appels des projets changent de toute façon.
 - 2026-12-11 : première version publiée 0.1.0 ; la numérotation repart
   de zéro, sans suivre celle de `quarto.r` (0.8.0 à l'import).
 - Une charte s'ajoute par un autre package : `inst/templates/<nom>/`,
@@ -47,7 +55,7 @@ rendu.
   `_` ou `.` n'est pas publié (règle de Quarto) ; le filtre est dans
   `list_books()` et `list_presentations()`.
 - 2026-12-11 (#3, #7, #9) : la CI vient de kpkg.r (`use_kpkg_docker()`,
-  `use_kpkg_github()`, kpkg.r 0.8.0) et appelle ses workflows
+  `use_kpkg_github()`, kpkg.r 0.9.0) et appelle ses workflows
   réutilisables. Check sous R release seulement : un workflow `CI` (image
   puis check Ubuntu et site dedans), macOS et Windows dans
   `R-CMD-check-os` sur `main` et `dev`. Pas de couverture (pas de secret
@@ -57,17 +65,19 @@ rendu.
 - 2026-12-11 (#9) : le workflow réutilisable
   `.github/workflows/quarto-render.yaml` rend chaque livre et présentation
   dans son job, appelé au tag de kquarto.r (même version que
-  `render_site_item()`, comme `quarto-render` de `quarto.r`) ; `r-pkgdown`
+  `render_site_item()`, comme le composant `quarto-render` de
+  `kquarto.r.inrae` : comparer les deux quand l'un change) ; `r-pkgdown`
   de kpkg.r reçoit les rendus (`rendered`, kbosirany/kpkg.r#29). Fait
   avant qu'un projet GitHub en ait besoin : il reste exercé par le livre
   de démonstration `reports/01_demo_fr`, à garder. `items` se tient à la
   main. `build_site_ci()` lit le contrat de la CI pour les
-  `dev/build_site.R`.
+  `dev/build_site.R`, écrits par `use_site_script()` sans logique (#18).
+- 2026-12-14 (#18) : `build_site()` retire `AGENTS` et `CLAUDE` (local et CI).
 
 ## Périmètre
 
 `kable()` et `source_report_setup()` sont appelés dans les chapitres des
-projets (via `quarto.r`) : les retirer casserait leurs rapports.
+projets : les retirer casserait leurs rapports.
 
 ## Conventions
 

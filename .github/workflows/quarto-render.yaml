@@ -1,6 +1,6 @@
 # Quarto books and presentations of a package rendered in its pkgdown site,
 # one job by item, at the same time (matrix). The GitHub equivalent of the
-# GitLab component quarto-render of quarto.r (forge INRAE).
+# GitLab component quarto-render of kquarto.r.inrae (forge INRAE).
 #
 # Called before the reusable workflow r-pkgdown of kpkg.r (>= 0.5.0), which
 # builds the site without rendering them again (input `rendered`):
@@ -112,7 +112,7 @@ jobs:
         shell: bash
 
       # Nothing to upload when the item is not on the branch
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.artifact.outputs.name }}
           path: docs

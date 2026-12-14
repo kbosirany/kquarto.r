@@ -8,6 +8,10 @@
 #' written by pkgdown in `<path_site>/dev`: the books and the presentations
 #' go there too, so that the links of its navbar work.
 #'
+#' The pages that pkgdown makes of `AGENTS.md` and `CLAUDE.md`, the
+#' instructions of the coding agents, are removed from the site, its search
+#' index and its sitemap. The files of the package are not changed.
+#'
 #' @param path_reports Folder containing the book folders.
 #' @param path_site Folder of the pkgdown site, e.g. `"public"` (GitLab
 #'   Pages) or `"docs"` (GitHub Pages). It is given to pkgdown as its
@@ -165,7 +169,35 @@ build_site <- function(path_reports = "reports",
       subdir_presentations = subdir_presentations
     )
   }
-  invisible(do.call(pkgdown_build_site, args))
+  result <- do.call(pkgdown_build_site, args)
+  remove_agent_pages(dest, args$override)
+  invisible(result)
+}
+
+# pkgdown makes a page of every .md file of the root: AGENTS.md and CLAUDE.md,
+# written for the coding agents, are not pages of the site. The pages are
+# removed after the build, not the sources before it: they are the files of
+# the user. pkgdown has then already indexed them, hence the new index and
+# the lines removed from the sitemap.
+remove_agent_pages <- function(dest, override) {
+  names <- c("AGENTS", "CLAUDE")
+  pages <- file.path(dest, c(paste0(names, ".html"), paste0(names, ".md")))
+  if (!any(file.exists(pages))) return(invisible())
+  unlink(pages)
+
+  # No search.json with Bootstrap 3 (pkgdown uses DocSearch)
+  if (file.exists(file.path(dest, "search.json"))) {
+    pkgdown_build_search(override = override)
+  }
+
+  # pkgdown does not export build_sitemap(): one <url> by line
+  sitemap <- file.path(dest, "sitemap.xml")
+  if (file.exists(sitemap)) {
+    lines <- readLines(sitemap, encoding = "UTF-8", warn = FALSE)
+    pattern <- paste0("/(", paste(names, collapse = "|"), ")[.]html</loc>")
+    writeLines(lines[!grepl(pattern, lines)], sitemap, useBytes = TRUE)
+  }
+  invisible()
 }
 
 # The names of the formats of a book (`_quarto.yml`) or of slides (YAML
@@ -197,6 +229,10 @@ pkgdown_init_site <- function(...) {
 
 pkgdown_build_site <- function(...) {
   pkgdown::build_site(...)
+}
+
+pkgdown_build_search <- function(...) {
+  pkgdown::build_search(...)
 }
 
 # The folder where pkgdown writes the site of the package of the working

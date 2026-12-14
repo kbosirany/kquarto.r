@@ -1,3 +1,15 @@
+# kquarto.r 0.2.0
+
+* `build_site()` retire du site les pages que pkgdown tire de `AGENTS.md` et
+  de `CLAUDE.md` (instructions des agents de code), ainsi que leurs entrées
+  dans la recherche et dans `sitemap.xml`. Les fichiers du package ne sont
+  pas modifiés (#18).
+* `use_site_script()` écrit `dev/build_site.R`, le script que la CI lance
+  pour construire le site : il installe le package et appelle
+  `build_site_ci()` (#18).
+* Le workflow `quarto-render` passe à `upload-artifact@v7`, sur Node 24 :
+  GitHub retire Node 20 des runners. CI de kpkg.r 0.9.0 (#14).
+
 # kquarto.r 0.1.0
 
 * `build_site_ci()` construit le site pkgdown dans un job de CI : elle lit

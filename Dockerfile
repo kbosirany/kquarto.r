@@ -1,7 +1,15 @@
-# Template kpkg.r 0.8.0: docker/Dockerfile
+# Template kpkg.r 0.9.0: docker/Dockerfile
 # Image of the CI of kquarto.r, built by the workflow r-image of kpkg.r
 # (see vignette("ci", package = "kpkg.r")). The jobs that run in it do not
 # install the dependencies: keep the lines that install them below.
+
+# DESCRIPTION with a constant version, to install the dependencies: a new
+# version of the package alone then reuses their layers from the cache
+# (kpkg.r#50)
+FROM rocker/r-ver:latest AS description
+COPY DESCRIPTION /tmp/
+RUN sed -i 's/^Version: .*/Version: 0.0.0/' /tmp/DESCRIPTION
+
 FROM rocker/r-ver:latest
 
 # pandoc, for the vignettes and the README (rmarkdown). The package of
@@ -29,11 +37,14 @@ WORKDIR /opt/kquarto.r
 ARG REMOTES_SHA
 
 # Copy only the file needed for the dependencies (see .dockerignore)
-COPY DESCRIPTION ./
+COPY --from=description /tmp/DESCRIPTION ./
 
-# The dependencies, with Suggests and Config/Needs (e.g. website for pkgdown)
+# The dependencies, with Suggests and Config/Needs/website (packages that
+# only the site needs). pak does not apply Remotes to this field: write there
+# the source of a package that is not on CRAN
 RUN R -q -e "Sys.setenv(PAK_VERBOSE = 'true'); \
-    pak::local_install_dev_deps(dependencies = TRUE)"
+    pak::local_install_dev_deps( \
+      dependencies = c('all', 'Config/Needs/website'))"
 
 # Packages of the CI jobs (not in DESCRIPTION): rcmdcheck (check), covr and
 # xml2 (coverage, xml2 is needed by covr::to_cobertura()), pkgdown (site)

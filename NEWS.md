@@ -1,3 +1,5 @@
+# kquarto.r (development version)
+
 # kquarto.r 0.2.0
 
 * `build_site()` retire du site les pages que pkgdown tire de `AGENTS.md` et

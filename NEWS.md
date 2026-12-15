@@ -1,3 +1,5 @@
+# kquarto.r (development version)
+
 # kquarto.r 0.2.1
 
 * CI de kpkg.r 0.9.1 : workflows appelés à `v0.9.1`, `Dockerfile` réécrit

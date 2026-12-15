@@ -1,5 +1,7 @@
 # Changements
 
+## kquarto.r (development version)
+
 ## kquarto.r 0.2.2
 
 - CI de kpkg.r 0.10.0 : le workflow `lint` vérifie les workflows avec

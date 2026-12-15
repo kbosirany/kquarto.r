@@ -2,6 +2,12 @@
 
 ## kquarto.r (development version)
 
+- Le README a les badges de `kpkg.r::use_kpkg_badges()` (kpkg.r 0.10.3)
+  : CI, cycle de vie et licence, sans couverture (`CI` n’en calcule
+  pas). Ils s’affichent sur GitHub et dans la barre latérale du site
+  `/dev` ; `README.md` est désormais généré depuis `README.Rmd`
+  ([\#30](https://github.com/kbosirany/kquarto.r/issues/30)).
+
 ## kquarto.r 0.2.3
 
 - CI de kpkg.r 0.10.2 : le site se déploie par branche, sans pousser de

@@ -1,4 +1,4 @@
-# kquarto.r (development version)
+# kquarto.r 0.2.3
 
 * CI de kpkg.r 0.10.2 : le site se déploie par branche, sans pousser de
   force, et `CI` ne se déclenche plus sur une release, qui doublait la

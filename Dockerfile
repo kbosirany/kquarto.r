@@ -1,4 +1,4 @@
-# Template kpkg.r 0.9.0: docker/Dockerfile
+# Template kpkg.r 0.9.1: docker/Dockerfile
 # Image of the CI of kquarto.r, built by the workflow r-image of kpkg.r
 # (see vignette("ci", package = "kpkg.r")). The jobs that run in it do not
 # install the dependencies: keep the lines that install them below.
@@ -14,9 +14,10 @@ FROM rocker/r-ver:latest
 
 # pandoc, for the vignettes and the README (rmarkdown). The package of
 # Ubuntu, not /rocker_scripts/install_pandoc.sh: the script asks the GitHub
-# API for the latest version, which often refuses the runners (rate limit)
+# API for the latest version, which often refuses the runners (rate limit).
+# curl and gpg: codecov/codecov-action stops without them (coverage, #66)
 RUN apt-get update -qq \
-  && apt-get install -y -qq --no-install-recommends pandoc \
+  && apt-get install -y -qq --no-install-recommends pandoc curl gpg \
   && rm -rf /var/lib/apt/lists/*
 
 # Version of the Quarto CLI. The jobs on macOS and Windows (r-check of

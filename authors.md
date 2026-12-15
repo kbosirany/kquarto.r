@@ -8,16 +8,16 @@
 ## Citation
 
 Source :
-[`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/v0.2.1/DESCRIPTION)
 
 Orlando KB (2026). *kquarto.r: Create, Render and Publish 'Quarto' Books
-and Presentations in a 'pkgdown' Site*. R package version 0.2.0,
+and Presentations in a 'pkgdown' Site*. R package version 0.2.1,
 <https://github.com/kbosirany/kquarto.r>.
 
     @Manual{,
       title = {kquarto.r: Create, Render and Publish 'Quarto' Books and Presentations in a 'pkgdown' Site},
       author = {Kevin Bosirany Orlando},
       year = {2026},
-      note = {R package version 0.2.0},
+      note = {R package version 0.2.1},
       url = {https://github.com/kbosirany/kquarto.r},
     }

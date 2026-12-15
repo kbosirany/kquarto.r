@@ -1,34 +1,41 @@
+
+<!-- README.md is generated from README.Rmd. Please edit that file,
+then run devtools::build_readme(). -->
+
 # kquarto.r
 
 <!-- badges: start -->
-[![CI][check-badge]][check]
 
-[check-badge]: https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml/badge.svg
-[check]: https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml
+[![CI](https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml/badge.svg)](https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml)
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![License: AGPL
+v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+
 <!-- badges: end -->
 
-Rédiger des rapports (*books* Quarto) et des présentations (revealjs) dans
-un package R, et les publier dans son site pkgdown :
+Rédiger des rapports (*books* Quarto) et des présentations (revealjs)
+dans un package R, et les publier dans son site pkgdown :
 
-- créer un rapport ou une présentation à partir d'un template, réutilisable
-  d'un projet à l'autre ([Templates](#templates)) ;
-- les rendre en HTML et dans d'autres formats : PDF (Typst, LaTeX,
+- créer un rapport ou une présentation à partir d’un template,
+  réutilisable d’un projet à l’autre ([Templates](#templates)) ;
+- les rendre en HTML et dans d’autres formats : PDF (Typst, LaTeX,
   Beamer), PowerPoint ([Sortie PDF](#sortie-pdf-typst-ou-latex),
   [Présentations](#présentations)), plusieurs à la fois (`workers`) ;
 - les ajouter à la barre de navigation du site pkgdown et construire le
-  site ([Site pkgdown](#site-pkgdown)), en local ou en CI, avec un job par
-  élément ([Un job de CI par livre](#un-job-de-ci-par-livre)).
+  site ([Site pkgdown](#site-pkgdown)), en local ou en CI, avec un job
+  par élément ([Un job de CI par livre](#un-job-de-ci-par-livre)).
 
-Un rapport peut aussi vivre dans un projet de rédaction indépendant, sans
-package ni site.
+Un rapport peut aussi vivre dans un projet de rédaction indépendant,
+sans package ni site.
 
 Une charte graphique (logo, couleurs, polices) se livre dans un autre
-package, qui fournit ses templates
-([Templates livrés par un autre package](#templates-livrés-par-un-autre-package)).
+package, qui fournit ses templates ([Templates livrés par un autre
+package](#templates-livrés-par-un-autre-package)).
 
 ## Installation
 
-```r
+``` r
 # install.packages("pak")
 pak::pak("kbosirany/kquarto.r")
 ```
@@ -37,7 +44,7 @@ Il faut aussi [Quarto](https://quarto.org).
 
 ## Utilisation
 
-```r
+``` r
 library(kquarto.r)
 
 # Créer deux rapports avec un _quarto.yml rempli, dans reports/ (argument
@@ -71,7 +78,7 @@ render_book()
 Les templates produisent du HTML. Pour obtenir aussi un PDF, ajouter un
 format avec `formats` :
 
-```r
+``` r
 # PDF avec Typst (fourni avec Quarto ; Chrome ou Chromium et webshot2
 # seulement si le livre contient des widgets)
 create_book("rapport", author = "Kevin Orlando",
@@ -83,28 +90,28 @@ create_book("rapport", formats = c("html", "pdf"))
 render_book("rapport", output_format = "pdf")
 ```
 
-| | Typst (`"typst"`) | LaTeX (`"pdf"`) |
-|---|---|---|
+|  | Typst (`"typst"`) | LaTeX (`"pdf"`) |
+|----|----|----|
 | Installation | aucune (inclus dans Quarto), sauf widgets (voir ci-dessous) | TinyTeX (`quarto install tinytex`) ou TeX Live |
 | Auteur | obligatoire | facultatif |
 
-`kquarto.r` ne dépend d'aucune distribution LaTeX : elle n'est utile que
+`kquarto.r` ne dépend d’aucune distribution LaTeX : elle n’est utile que
 si on demande le format `"pdf"`.
 
 Les éléments interactifs doivent être pensés pour les deux formats :
 
-- `kable()` donne un tableau déroulant en HTML et le tableau complet dans
-  le PDF ;
-- les widgets (`leaflet`, `plotly`, `DT`...) sont remplacés dans le PDF par
-  une capture d'écran de leur état initial, ce qui demande Chrome ou
-  Chromium et le package `webshot2` (`render_book()` prévient avant le rendu
-  s'ils manquent) ;
-- un contenu propre à un format s'écrit avec
+- `kable()` donne un tableau déroulant en HTML et le tableau complet
+  dans le PDF ;
+- les widgets (`leaflet`, `plotly`, `DT`…) sont remplacés dans le PDF
+  par une capture d’écran de leur état initial, ce qui demande Chrome ou
+  Chromium et le package `webshot2` (`render_book()` prévient avant le
+  rendu s’ils manquent) ;
+- un contenu propre à un format s’écrit avec
   `::: {.content-visible when-format="html"}` (ou `"typst"`, `"pdf"`).
 
 ## Site pkgdown
 
-```r
+``` r
 # Rendre les books de reports/ dans public/reports/, les ajouter à la
 # barre de navigation (_pkgdown.yml) puis construire le site pkgdown
 build_site()
@@ -118,30 +125,30 @@ build_site(output_format = c("typst", "beamer"))
 ```
 
 `build_site()` donne `output_format` à `render_book()` et à
-`render_presentation()`, jamais à pkgdown. Chaque format rejoue le code des
-chapitres : mettre les calculs lents en cache (`saveRDS()`).
+`render_presentation()`, jamais à pkgdown. Chaque format rejoue le code
+des chapitres : mettre les calculs lents en cache (`saveRDS()`).
 
-Les pages que pkgdown tire de `AGENTS.md` et de `CLAUDE.md` (instructions
-des agents de code) sont retirées du site, de sa recherche et de son
-`sitemap.xml`.
+Les pages que pkgdown tire de `AGENTS.md` et de `CLAUDE.md`
+(instructions des agents de code) sont retirées du site, de sa recherche
+et de son `sitemap.xml`.
 
-Un dossier dont le nom commence par `_` (ou `.`) n'est pas publié, comme
-Quarto le fait dans un projet : `build_site()` ne le rend pas, la barre de
-navigation ne le liste pas et la CI ne l'exige pas. C'est la place d'un
-brouillon ou d'une présentation ponctuelle, rendue à la main :
+Un dossier dont le nom commence par `_` (ou `.`) n’est pas publié, comme
+Quarto le fait dans un projet : `build_site()` ne le rend pas, la barre
+de navigation ne le liste pas et la CI ne l’exige pas. C’est la place
+d’un brouillon ou d’une présentation ponctuelle, rendue à la main :
 
-```r
+``` r
 create_presentation("_seminaire-interne")
 render_presentation("_seminaire-interne")
 ```
 
 ### Un job de CI par livre
 
-Pour rendre chaque livre et chaque présentation dans son propre job de CI
-(en parallèle, avec des logs séparés), `render_site_item()` rend un élément
-dans le dossier du site :
+Pour rendre chaque livre et chaque présentation dans son propre job de
+CI (en parallèle, avec des logs séparés), `render_site_item()` rend un
+élément dans le dossier du site :
 
-```r
+``` r
 # ce que lance chaque job `render`, un par élément
 render_site_item("reports/01_mon_livre")
 
@@ -162,8 +169,9 @@ package. Le script sert aussi en local : `Rscript dev/build_site.R`.
 ### Noms qui existent aussi ailleurs
 
 `build_site()` (pkgdown, devtools) et `kable()` (knitr) existent dans
-d'autres packages. Avec les deux packages attachés, le dernier chargé masque
-l'autre : écrire `kquarto.r::build_site()` et `kquarto.r::kable()`.
+d’autres packages. Avec les deux packages attachés, le dernier chargé
+masque l’autre : écrire `kquarto.r::build_site()` et
+`kquarto.r::kable()`.
 
 ## Présentations
 
@@ -173,7 +181,7 @@ dans les mêmes dossiers que ceux des books : un `template.yml` y déclare
 le `type` (`book` par défaut, ou `presentation`), et chaque fonction de
 liste ne montre que son type.
 
-```r
+``` r
 create_presentation(
   "seminaire",
   title = "Mon séminaire",
@@ -198,26 +206,27 @@ options(kquarto.r.presentation.template = "monpkg::charte-presentation")
 create_template_presentation("mon_unite")
 ```
 
-Dans un projet avec un site pkgdown, les présentations sont rangées dans un
-dossier `presentations/` (comme les books dans `reports/`) :
-`build_site()` les rend dans `<dest>/presentations/<nom>/index.html` et le
-menu `Presentations` de la barre de navigation les liste.
+Dans un projet avec un site pkgdown, les présentations sont rangées dans
+un dossier `presentations/` (comme les books dans `reports/`) :
+`build_site()` les rend dans `<dest>/presentations/<nom>/index.html` et
+le menu `Presentations` de la barre de navigation les liste.
 
-Le PDF d'une présentation passe par Beamer (LaTeX) : Quarto n'a pas de
-diapositives Typst, et un export PDF de reveal.js demanderait un navigateur
-(impression depuis Chrome avec `?print-pdf`).
+Le PDF d’une présentation passe par Beamer (LaTeX) : Quarto n’a pas de
+diapositives Typst, et un export PDF de reveal.js demanderait un
+navigateur (impression depuis Chrome avec `?print-pdf`).
 
 Un template de présentation contient un `template.yml`
-(`type: presentation`), un `slides.qmd` (en-tête YAML et diapositives) et
-les fichiers dont il a besoin. Avec `shared: charte` dans son
+(`type: presentation`), un `slides.qmd` (en-tête YAML et diapositives)
+et les fichiers dont il a besoin. Avec `shared: charte` dans son
 `template.yml`, il reçoit aussi les fichiers du dossier `shared/charte/`
-voisin de `templates/` (couleurs, polices, logo), que peuvent partager les
-books et les présentations d'un même package : un template enregistré avec
-`create_template_presentation()` en reçoit une copie et reste autonome.
+voisin de `templates/` (couleurs, polices, logo), que peuvent partager
+les books et les présentations d’un même package : un template
+enregistré avec `create_template_presentation()` en reçoit une copie et
+reste autonome.
 
 ## Templates
 
-```r
+``` r
 # Enregistrer un rapport déjà configuré comme template réutilisable
 create_template_book("mon_template", from = "rapport_technique")
 list_templates_book()
@@ -233,10 +242,10 @@ Les templates utilisateur sont stockés dans `template_dir()`
 ### Templates livrés par un autre package
 
 Un package (par exemple une charte graphique) peut livrer ses templates
-dans `inst/templates/<nom>/`, et les fichiers qu'ils partagent dans
+dans `inst/templates/<nom>/`, et les fichiers qu’ils partagent dans
 `inst/shared/<nom>/` :
 
-```r
+``` r
 # Depuis la racine de ce package
 create_template_book("charte", dir = "inst/templates")
 
@@ -249,6 +258,6 @@ Pour en faire le template par défaut :
 `options(kquarto.r.template = "monpkg::charte")`, par exemple dans le
 `.onLoad()` du package ou dans le `.Rprofile`.
 
-C'est ainsi que
+C’est ainsi que
 [kquarto.r.inrae](https://forge.inrae.fr/kevin.orlando/kquarto.r.inrae)
 ajoute la charte INRAE à `kquarto.r`.

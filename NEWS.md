@@ -1,5 +1,9 @@
 # kquarto.r (development version)
 
+* CI de kpkg.r 0.10.2 : le site se déploie par branche, sans pousser de
+  force, et `CI` ne se déclenche plus sur une release, qui doublait la
+  fusion dans `main` (#27).
+
 # kquarto.r 0.2.2
 
 * CI de kpkg.r 0.10.0 : le workflow `lint` vérifie les workflows avec

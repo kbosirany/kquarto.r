@@ -1,6 +1,10 @@
 # Changements
 
-## kquarto.r (development version)
+## kquarto.r 0.2.1
+
+- CI de kpkg.r 0.9.1 : workflows appelés à `v0.9.1`, `Dockerfile`
+  réécrit par `use_kpkg_docker()` (l’image gagne `curl` et `gpg`,
+  kpkg.r#66) ([\#21](https://github.com/kbosirany/kquarto.r/issues/21)).
 
 ## kquarto.r 0.2.0
 

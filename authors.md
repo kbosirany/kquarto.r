@@ -11,13 +11,13 @@ Source :
 [`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/main/DESCRIPTION)
 
 Orlando KB (2026). *kquarto.r: Create, Render and Publish 'Quarto' Books
-and Presentations in a 'pkgdown' Site*. R package version 0.2.2,
+and Presentations in a 'pkgdown' Site*. R package version 0.2.3,
 <https://github.com/kbosirany/kquarto.r>.
 
     @Manual{,
       title = {kquarto.r: Create, Render and Publish 'Quarto' Books and Presentations in a 'pkgdown' Site},
       author = {Kevin Bosirany Orlando},
       year = {2026},
-      note = {R package version 0.2.2},
+      note = {R package version 0.2.3},
       url = {https://github.com/kbosirany/kquarto.r},
     }

@@ -54,14 +54,14 @@ dépendant : c'est l'ancien package, dont les projets sont à migrer.
 - Un dossier de `reports/` ou `presentations/` dont le nom commence par
   `_` ou `.` n'est pas publié (règle de Quarto) ; le filtre est dans
   `list_books()` et `list_presentations()`.
-- 2026-12-11 (#3, #7, #9 ; 0.9.1 le 2026-12-15, #21) : la CI vient de
-  kpkg.r (`use_kpkg_docker()`, `use_kpkg_github()`, kpkg.r 0.9.1) et
+- 2026-12-11 (#3, #7, #9 ; 0.10.0 le 2026-12-15, #21, #24) : la CI vient
+  de kpkg.r (`use_kpkg_docker()`, `use_kpkg_github()`, kpkg.r 0.10.0) et
   appelle ses workflows réutilisables. Check sous R release seulement : un
   workflow `CI` (image puis check Ubuntu et site dedans), macOS et Windows dans
-  `R-CMD-check-os` sur `main` et `dev`. Pas de couverture (pas de secret
-  Codecov). Le `Dockerfile` (R, Quarto, dépendances) fixe la version de
-  Quarto de tous les jobs (`ARG QUARTO_VERSION`). Écarté : des images
-  macOS et Windows (les conteneurs de job exigent un runner Linux).
+  `R-CMD-check-os` sur `main` et `dev`, actionlint dans `lint`. Pas de
+  couverture (pas de secret Codecov). Le `Dockerfile` (R, Quarto, dépendances)
+  fixe la version de Quarto de tous les jobs (`ARG QUARTO_VERSION`). Écarté :
+  des images macOS et Windows (les conteneurs de job exigent un runner Linux).
 - 2026-12-11 (#9) : le workflow réutilisable
   `.github/workflows/quarto-render.yaml` rend chaque livre et présentation
   dans son job, appelé au tag de kquarto.r (même version que

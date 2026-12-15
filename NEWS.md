@@ -1,5 +1,8 @@
 # kquarto.r (development version)
 
+* CI de kpkg.r 0.9.1 : workflows appelés à `v0.9.1`, `Dockerfile` réécrit
+  par `use_kpkg_docker()` (l'image gagne `curl` et `gpg`, kpkg.r#66) (#21).
+
 # kquarto.r 0.2.0
 
 * `build_site()` retire du site les pages que pkgdown tire de `AGENTS.md` et

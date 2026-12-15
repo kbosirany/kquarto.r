@@ -1,3 +1,8 @@
+# kquarto.r 0.2.2
+
+* CI de kpkg.r 0.10.0 : le workflow `lint` vérifie les workflows avec
+  actionlint ; workflows de kpkg.r appelés à `v0.10.0` (#24).
+
 # kquarto.r 0.2.1
 
 * CI de kpkg.r 0.9.1 : workflows appelés à `v0.9.1`, `Dockerfile` réécrit

@@ -1,8 +1,8 @@
 # kquarto.r (development version)
 
-* `README.md`, `NEWS.md` and `AGENTS.md` are in English, as are the
-  section titles of the pkgdown reference; the site's language is English
-  (#35).
+* `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English, as
+  are the section titles of the pkgdown reference; the site's language is
+  English (#35).
 
 * CI from kpkg.r 1.0.0: the workflows call kpkg.r at the major tag `v1`,
   no longer at an exact version; its minor and patch versions arrive

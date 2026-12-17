@@ -81,9 +81,8 @@ projects: removing them would break their reports.
 
 ## Exceptions to the global rules
 
-- Language: 2026-12-17 (#35), `README`, `NEWS`, this file and the pkgdown
-  reference are in English. Still in French: the vignette and the
-  demonstration book `reports/01_demo_fr` (which shows a French book).
+- Language: 2026-12-17 (#35), the docs are in English. The demonstration
+  book `reports/01_demo_fr` stays in French: it shows a French book.
 - The files of `R/` still group several functions.
 
 ## Checking a change

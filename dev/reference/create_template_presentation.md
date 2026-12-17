@@ -71,6 +71,6 @@ list_templates_presentation()
 #>                                                                     path
 #> 1 /usr/local/lib/R/site-library/kquarto.r/templates/default-presentation
 create_template_presentation("ma_charte")
-#> Template 'ma_charte' created in: /tmp/RtmpaTDIqc/filef35b593e86/ma_charte
+#> Template 'ma_charte' created in: /tmp/RtmpGM54Y7/filef262e5aa73/ma_charte
 options(old)
 ```

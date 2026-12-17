@@ -1,6 +1,6 @@
 # Articles
 
-### Tous les articles
+### All vignettes
 
-- [Prise en main de
+- [Getting started with
   kquarto.r](https://kbosirany.github.io/kquarto.r/dev/articles/kquarto.r.md):

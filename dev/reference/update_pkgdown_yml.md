@@ -18,7 +18,7 @@ items by date (folder name starting with `YYYYMMDD`), most recent first,
 then by folder name. The components `reports_en` and `reports_fr`
 written by former versions are removed.
 
-## Utilisation
+## Usage
 
 ``` r
 update_pkgdown_yml(
@@ -84,11 +84,11 @@ update_pkgdown_yml(
   Folder of the pkgdown site (relative to its root) where the
   presentations are rendered, used to build the links.
 
-## Valeur de retour
+## Value
 
 The YAML list written to `pkgdown_file`, invisibly.
 
-## Exemples
+## Examples
 
 ``` r
 if (FALSE) { # \dontrun{

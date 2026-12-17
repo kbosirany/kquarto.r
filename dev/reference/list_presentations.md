@@ -8,7 +8,7 @@ rendered by
 nor added to the navbar, e.g. a draft (render it with
 `render_presentation("_draft")`).
 
-## Utilisation
+## Usage
 
 ``` r
 list_presentations(path_presentations = "presentations")
@@ -20,11 +20,11 @@ list_presentations(path_presentations = "presentations")
 
   Folder containing the presentation folders.
 
-## Valeur de retour
+## Value
 
 The names of the presentation folders.
 
-## Exemples
+## Examples
 
 ``` r
 tmp <- tempfile()

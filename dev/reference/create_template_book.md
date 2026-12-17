@@ -5,7 +5,7 @@ Saves a template that can then be used with
 least a `_quarto.yml`, plus any file to copy into new reports (chapters,
 `references.bib`, `styles.css`, logos, ...).
 
-## Utilisation
+## Usage
 
 ``` r
 create_template_book(
@@ -40,12 +40,12 @@ create_template_book(
   use `"inst/templates"` from the root of a package that ships
   templates.
 
-## Valeur de retour
+## Value
 
 The path of the template folder, invisibly. Edit its files to customise
 the template.
 
-## Détails
+## Details
 
 Templates are stored in
 [`template_dir()`](https://kbosirany.github.io/kquarto.r/dev/reference/template_dir.md),
@@ -60,12 +60,12 @@ available as `create_book(template = "pkg::name")`. See the "Templates
 from another package" section of
 [`list_templates_book()`](https://kbosirany.github.io/kquarto.r/dev/reference/list_templates_book.md).
 
-## Exemples
+## Examples
 
 ``` r
 old <- options(kquarto.r.template_dir = tempfile())
 path <- create_template_book("mon_template")
-#> Template 'mon_template' created in: /tmp/RtmpGM54Y7/filef232af39ba/mon_template
+#> Template 'mon_template' created in: /tmp/Rtmp1rKwMd/filef3700cad1e/mon_template
 list.files(path)
 #> [1] "_quarto.yml"  "index.qmd"    "pdf.yml"      "setup.R"      "template.yml"
 #> [6] "typst.yml"   
@@ -74,7 +74,7 @@ list_templates_book()
 #> 1 mon_template    user
 #> 2      default package
 #>                                                        path
-#> 1               /tmp/RtmpGM54Y7/filef232af39ba/mon_template
+#> 1               /tmp/Rtmp1rKwMd/filef3700cad1e/mon_template
 #> 2 /usr/local/lib/R/site-library/kquarto.r/templates/default
 options(old)
 ```

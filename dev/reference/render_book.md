@@ -4,7 +4,7 @@ Calls
 [`quarto::quarto_render()`](https://quarto-dev.github.io/quarto-r/reference/quarto_render.html)
 on each report folder.
 
-## Utilisation
+## Usage
 
 ``` r
 render_book(
@@ -63,11 +63,11 @@ render_book(
   `workers = parallel::detectCores() - 1` on a machine with enough
   memory.
 
-## Valeur de retour
+## Value
 
 The paths of the output folders, invisibly.
 
-## Exemples
+## Examples
 
 ``` r
 if (FALSE) { # \dontrun{

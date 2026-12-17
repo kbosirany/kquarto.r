@@ -1,13 +1,13 @@
-# Auteur·rice·s et Citation
+# Authors and Citation
 
-## Auteur·rice·s
+## Authors
 
-- **Kevin Bosirany Orlando**. Auteur·rice, mainteneur·se.
+- **Kevin Bosirany Orlando**. Author, maintainer.
   [](https://orcid.org/0009-0009-2784-3108)
 
 ## Citation
 
-Source :
+Source:
 [`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/dev/DESCRIPTION)
 
 Orlando KB (2026). *kquarto.r: Create, Render and Publish 'Quarto' Books

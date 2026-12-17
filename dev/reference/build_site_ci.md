@@ -8,7 +8,7 @@ kpkg.r.inrae (GitLab). The `dev/build_site.R` script of a package is
 then a call to this function, see
 [`use_site_script()`](https://kbosirany.github.io/kquarto.r/dev/reference/use_site_script.md).
 
-## Utilisation
+## Usage
 
 ``` r
 build_site_ci(...)
@@ -22,13 +22,13 @@ build_site_ci(...)
   [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md),
   e.g. `new_process = FALSE`.
 
-## Valeur de retour
+## Value
 
 The result of
 [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md),
 invisibly.
 
-## Détails
+## Details
 
 Environment variables, all optional (unset: the default of
 [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md)):
@@ -50,7 +50,7 @@ Environment variables, all optional (unset: the default of
 - `PKGDOWN_DEV_MODE`: read by pkgdown itself, see
   [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md).
 
-## Exemples
+## Examples
 
 ``` r
 if (FALSE) { # \dontrun{

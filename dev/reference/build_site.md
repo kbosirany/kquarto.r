@@ -7,7 +7,7 @@ and builds the site with
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html)
 in `path_site`.
 
-## Utilisation
+## Usage
 
 ``` r
 build_site(
@@ -109,13 +109,13 @@ build_site(
   Other arguments passed to
   [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html).
 
-## Valeur de retour
+## Value
 
 The result of
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html),
 invisibly.
 
-## Détails
+## Details
 
 The site of a development version (pkgdown `development: mode`) is
 written by pkgdown in `<path_site>/dev`: the books and the presentations
@@ -125,7 +125,7 @@ The pages that pkgdown makes of `AGENTS.md` and `CLAUDE.md`, the
 instructions of the coding agents, are removed from the site, its search
 index and its sitemap. The files of the package are not changed.
 
-## Exemples
+## Examples
 
 ``` r
 if (FALSE) { # \dontrun{

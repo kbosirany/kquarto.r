@@ -54,9 +54,12 @@ dépendant : c'est l'ancien package, dont les projets sont à migrer.
 - Un dossier de `reports/` ou `presentations/` dont le nom commence par
   `_` ou `.` n'est pas publié (règle de Quarto) ; le filtre est dans
   `list_books()` et `list_presentations()`.
-- 2026-12-11 (#3, #7, #9 ; 0.10.2 le 2026-12-15, #21, #24, #27) : la CI
-  vient de kpkg.r (`use_kpkg_docker()`, `use_kpkg_github()`, kpkg.r 0.10.2) et
-  appelle ses workflows réutilisables. Check sous R release seulement : un
+- 2026-12-11 (#3, #7, #9 ; `@v1` le 2026-12-17, #21, #24, #27, #32) : la
+  CI vient de kpkg.r (`use_kpkg_docker()`, `use_kpkg_github()`) et appelle
+  ses workflows réutilisables au tag majeur `@v1` (kbosirany/kpkg.r#99) :
+  ses versions mineures et correctives arrivent sans modifier les
+  workflows ; une majeure demande de les adapter à la main (`CI.yaml` a le
+  job `render`, qu'`use_kpkg_github(overwrite = TRUE)` effacerait). Check sous R release seulement : un
   workflow `CI` (image puis check Ubuntu et site dedans), macOS et Windows dans
   `R-CMD-check-os` sur `main` et `dev`, actionlint dans `lint`. Pas de
   couverture (pas de secret Codecov). Le `Dockerfile` (R, Quarto, dépendances)

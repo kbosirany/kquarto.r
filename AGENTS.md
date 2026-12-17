@@ -1,10 +1,5 @@
 # kquarto.r : contexte du projet
 
-Ce que le code et git ne disent pas : le but, les décisions en vigueur, les
-questions ouvertes. Mettre ce fichier à jour dans la même PR que le
-changement : remplacer la ligne périmée, dater, citer l'issue. Rester sous
-100 lignes ; l'historique va dans `NEWS.md` et les issues.
-
 ## But
 
 Rédiger des rapports (books Quarto) et des présentations dans un package R
@@ -80,14 +75,11 @@ dépendant : c'est l'ancien package, dont les projets sont à migrer.
 `kable()` et `source_report_setup()` sont appelés dans les chapitres des
 projets : les retirer casserait leurs rapports.
 
-## Conventions
+## Écarts aux règles globales
 
-- Code, commentaires, roxygen et commits (`feat:`, `fix:`...) en anglais ;
-  `README.md` et `NEWS.md` en français. 80 caractères par ligne.
-- Une fonction par fichier est la règle ; les fichiers actuels regroupent
-  plusieurs fonctions.
-- Branches : issue, branche depuis `dev`, PR en brouillon vers `dev` ;
-  `dev` va dans `main` pour une version.
+- Langue : `README.md`, `NEWS.md` et ce fichier sont en français
+  (migration : #35) ; code, roxygen et commits en anglais.
+- Les fichiers de `R/` regroupent encore plusieurs fonctions.
 
 ## Vérifier un changement
 

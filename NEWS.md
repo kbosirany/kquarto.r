@@ -1,3 +1,5 @@
+# kquarto.r (development version)
+
 # kquarto.r 0.2.4
 
 * `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English, as

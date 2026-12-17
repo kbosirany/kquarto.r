@@ -1,5 +1,9 @@
 # kquarto.r (development version)
 
+* CI de kpkg.r 1.0.0 : les workflows appellent kpkg.r au tag majeur `v1`,
+  plus à une version exacte ; ses versions mineures et correctives
+  arrivent sans les modifier (#32).
+
 * Le README a les badges de `kpkg.r::use_kpkg_badges()` (kpkg.r 0.10.3) :
   CI, cycle de vie et licence, sans couverture (`CI` n'en calcule pas). Ils
   s'affichent sur GitHub et dans la barre latérale du site `/dev` ;

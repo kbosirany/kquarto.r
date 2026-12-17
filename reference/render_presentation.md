@@ -5,7 +5,7 @@ Calls
 on the slides of each presentation. The HTML file is written next to the
 `.qmd`.
 
-## Utilisation
+## Usage
 
 ``` r
 render_presentation(
@@ -62,13 +62,13 @@ render_presentation(
   Number of presentations rendered at the same time, see
   [`render_book()`](https://kbosirany.github.io/kquarto.r/reference/render_book.md).
 
-## Valeur de retour
+## Value
 
 The paths of the rendered files (`.html`, `.pdf` for
 `output_format = "beamer"` or `.pptx` for `output_format = "pptx"`),
 invisibly.
 
-## Exemples
+## Examples
 
 ``` r
 if (FALSE) { # \dontrun{

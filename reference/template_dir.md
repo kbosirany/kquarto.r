@@ -3,17 +3,17 @@
 Returns the option `kquarto.r.template_dir` if set, otherwise
 `tools::R_user_dir("kquarto.r", "data")/templates`.
 
-## Utilisation
+## Usage
 
 ``` r
 template_dir()
 ```
 
-## Valeur de retour
+## Value
 
 A path.
 
-## Exemples
+## Examples
 
 ``` r
 template_dir()

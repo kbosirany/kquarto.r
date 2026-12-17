@@ -2,7 +2,7 @@
 
 Remove a user book template
 
-## Utilisation
+## Usage
 
 ``` r
 remove_template_book(name)
@@ -14,6 +14,6 @@ remove_template_book(name)
 
   Template name.
 
-## Valeur de retour
+## Value
 
 `TRUE` invisibly if the template was removed.

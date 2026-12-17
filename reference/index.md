@@ -1,6 +1,6 @@
-# Index du paquet
+# Package index
 
-## Créer et générer des books
+## Create and render books
 
 - [`create_book()`](https://kbosirany.github.io/kquarto.r/reference/create_book.md)
   : Create one or several Quarto book reports
@@ -15,7 +15,7 @@
 - [`chapter_prefix()`](https://kbosirany.github.io/kquarto.r/reference/chapter_prefix.md)
   : Default chapter file prefix for a language
 
-## Présentations
+## Presentations
 
 - [`create_presentation()`](https://kbosirany.github.io/kquarto.r/reference/create_presentation.md)
   : Create Quarto presentations
@@ -24,17 +24,17 @@
 - [`list_presentations()`](https://kbosirany.github.io/kquarto.r/reference/list_presentations.md)
   : List the presentations of a folder
 
-## Chapitres
+## Chapters
 
 - [`source_report_setup()`](https://kbosirany.github.io/kquarto.r/reference/source_report_setup.md)
   : Source the setup of a report
 
-## Tableaux
+## Tables
 
 - [`kable()`](https://kbosirany.github.io/kquarto.r/reference/kable.md)
   : Format a table for a Quarto book
 
-## Site pkgdown
+## pkgdown site
 
 - [`build_site()`](https://kbosirany.github.io/kquarto.r/reference/build_site.md)
   : Build a pkgdown site including the rendered books

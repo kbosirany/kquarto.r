@@ -1,23 +1,23 @@
-# Auteur·rice·s et Citation
+# Authors and Citation
 
-## Auteur·rice·s
+## Authors
 
-- **Kevin Bosirany Orlando**. Auteur·rice, mainteneur·se.
+- **Kevin Bosirany Orlando**. Author, maintainer.
   [](https://orcid.org/0009-0009-2784-3108)
 
 ## Citation
 
-Source :
+Source:
 [`DESCRIPTION`](https://github.com/kbosirany/kquarto.r/blob/main/DESCRIPTION)
 
 Orlando KB (2026). *kquarto.r: Create, Render and Publish 'Quarto' Books
-and Presentations in a 'pkgdown' Site*. R package version 0.2.3,
+and Presentations in a 'pkgdown' Site*. R package version 0.2.4,
 <https://github.com/kbosirany/kquarto.r>.
 
     @Manual{,
       title = {kquarto.r: Create, Render and Publish 'Quarto' Books and Presentations in a 'pkgdown' Site},
       author = {Kevin Bosirany Orlando},
       year = {2026},
-      note = {R package version 0.2.3},
+      note = {R package version 0.2.4},
       url = {https://github.com/kbosirany/kquarto.r},
     }

@@ -7,7 +7,7 @@ Writes `dev/build_site.R`, the script that the site jobs of kpkg.r
 the logic stays in kquarto.r, the script has nothing to update. `dev` is
 added to `.Rbuildignore`.
 
-## Utilisation
+## Usage
 
 ``` r
 use_site_script(overwrite = FALSE)
@@ -19,17 +19,17 @@ use_site_script(overwrite = FALSE)
 
   Whether to replace an existing script.
 
-## Valeur de retour
+## Value
 
 The path of the script, invisibly.
 
-## Détails
+## Details
 
 Run it from the root of the package. A package without any book or
 presentation does not need the script: these jobs then call
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html).
 
-## Exemples
+## Examples
 
 ``` r
 if (FALSE) { # \dontrun{

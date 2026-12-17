@@ -1,17 +1,17 @@
-lang: fr
+lang: en
 
 url: https://kbosirany.github.io/kquarto.r/
 
 template:
   bootstrap: 5
 
-# Le site de la branche main est publié à la racine, celui de la branche
-# dev dans /dev (voir .github/workflows/CI.yaml).
+# The site of the main branch is published at the root, that of the dev
+# branch in /dev (see .github/workflows/CI.yaml).
 development:
   mode: auto
 
 reference:
-  - title: Créer et générer des books
+  - title: Create and render books
     contents:
       - create_book
       - create_book_chapter
@@ -19,18 +19,18 @@ reference:
       - add_pdf_download
       - list_books
       - chapter_prefix
-  - title: Présentations
+  - title: Presentations
     contents:
       - create_presentation
       - render_presentation
       - list_presentations
-  - title: Chapitres
+  - title: Chapters
     contents:
       - source_report_setup
-  - title: Tableaux
+  - title: Tables
     contents:
       - kable
-  - title: Site pkgdown
+  - title: pkgdown site
     contents:
       - build_site
       - build_site_ci

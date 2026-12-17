@@ -2,7 +2,7 @@
 # one job by item, at the same time (matrix). The GitHub equivalent of the
 # GitLab component quarto-render of kquarto.r.inrae (forge INRAE).
 #
-# Called before the reusable workflow r-pkgdown of kpkg.r (>= 0.5.0), which
+# Called before the reusable workflow r-pkgdown of kpkg.r (major tag v1), which
 # builds the site without rendering them again (input `rendered`):
 #   jobs:
 #     render:
@@ -11,7 +11,7 @@
 #         items: '["reports/01_first_fr", "presentations/seminar"]'
 #     pkgdown:
 #       needs: render
-#       uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@<tag>
+#       uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@v1
 #       with:
 #         rendered: true
 #       permissions:

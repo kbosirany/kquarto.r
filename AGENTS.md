@@ -1,98 +1,94 @@
-# kquarto.r : contexte du projet
+# kquarto.r: project context
 
-Ce que le code et git ne disent pas : le but, les décisions en vigueur, les
-questions ouvertes. Mettre ce fichier à jour dans la même PR que le
-changement : remplacer la ligne périmée, dater, citer l'issue. Rester sous
-100 lignes ; l'historique va dans `NEWS.md` et les issues.
+## Goal
 
-## But
+Write reports (Quarto books) and presentations in an R package and
+publish them in its pkgdown site, with no tie to an institution: no
+visual identity, no forge, no employer infrastructure.
 
-Rédiger des rapports (books Quarto) et des présentations dans un package R
-et les publier dans son site pkgdown, sans lien avec une institution : pas
-de charte, pas de forge, pas d'infrastructure d'un employeur.
+Test of an addition: does it serve to publish in the pkgdown site, or to
+run the chapters? If not, first look for what Quarto already does. What
+is specific to an institution goes in a package that depends on
+`kquarto.r`.
 
-Test d'un ajout : sert-il à publier dans le site pkgdown, ou à exécuter les
-chapitres ? Sinon, chercher d'abord ce que Quarto fait déjà. Ce qui est
-propre à une institution va dans un package qui dépend de `kquarto.r`.
+Quality attributes, ranked (taken from `quarto.r` on 2026-12-11,
+**to be validated**): ease of maintenance, stability for the packages and
+projects that depend on it, portability (Linux, Windows, macOS),
+rendering speed.
 
-Attributs de qualité, par ordre (repris de `quarto.r` le 2026-12-11,
-**à valider**) : simplicité de maintenance, stabilité pour les packages et
-projets qui en dépendent, portabilité (Linux, Windows, macOS), vitesse de
-rendu.
+## Dependents
 
-## Dépendants
+- `kquarto.r.inrae` (forge INRAE, `kevin.orlando/kquarto.r.inrae`): INRAE
+  visual identity (`inrae*` templates), GitLab component `quarto-render`
+  and base image of the INRAE projects. It imports `kquarto.r` without
+  re-exporting anything: its projects and its component call
+  `kquarto.r::kable()`, `kquarto.r::render_site_item()`,
+  `kquarto.r::build_site_ci()`... A breaking change here reaches them.
 
-- `kquarto.r.inrae` (forge INRAE, `kevin.orlando/kquarto.r.inrae`) : charte
-  INRAE (templates `inrae*`), composant GitLab `quarto-render` et image de
-  base des projets INRAE. Il importe `kquarto.r` sans rien ré-exporter : ses
-  projets et son composant appellent `kquarto.r::kable()`,
-  `kquarto.r::render_site_item()`, `kquarto.r::build_site_ci()`... Un
-  changement cassant ici les atteint.
+`quarto.r` (`umr-g-eau/quarto.r`), where this code comes from, is not a
+dependent: it is the former package, whose projects are to be migrated.
 
-`quarto.r` (`umr-g-eau/quarto.r`), d'où vient ce code, n'est pas un
-dépendant : c'est l'ancien package, dont les projets sont à migrer.
+## Decisions in force
 
-## Décisions en vigueur
-
-- 2026-12-11 (#1) : `kquarto.r` est le cœur, sur GitHub, indépendant
-  d'INRAE ; la couche INRAE en dépend, jamais l'inverse. Import en un commit
-  depuis `quarto.r@0825fc3` (l'historique reste sur la forge). Licence
-  AGPL (>= 3), comme `quarto.r` : un fork sous la même licence ne demande
-  pas de relicencier. Revient sur la décision du 2026-12-05 de `quarto.r`
-  (suppression de `kquarto.r`).
-- 2026-12-12 (#16, kevin.orlando/kquarto.r.inrae#1) : la couche INRAE est un
-  nouveau package, `kquarto.r.inrae`, et non `quarto.r` comme prévu le
-  2026-12-11 (#1). Pas de ré-export : le nom du package change, donc les
-  appels des projets changent de toute façon.
-- 2026-12-11 : première version publiée 0.1.0 ; la numérotation repart
-  de zéro, sans suivre celle de `quarto.r` (0.8.0 à l'import).
-- Une charte s'ajoute par un autre package : `inst/templates/<nom>/`,
-  fichiers communs dans `inst/shared/<nom>/` (`shared: <nom>` dans
-  `template.yml`), template par défaut par l'option `kquarto.r.template`.
-  Les tests l'exercent avec le template neutre de
+- 2026-12-11 (#1): `kquarto.r` is the core, on GitHub, independent of
+  INRAE; the INRAE layer depends on it, never the reverse. Imported in one
+  commit from `quarto.r@0825fc3` (the history stays on the forge). AGPL
+  (>= 3) licence, as `quarto.r`: a fork under the same licence needs no
+  relicensing. Reverses the 2026-12-05 decision of `quarto.r` (removal of
+  `kquarto.r`).
+- 2026-12-12 (#16, kevin.orlando/kquarto.r.inrae#1): the INRAE layer is a
+  new package, `kquarto.r.inrae`, not `quarto.r` as planned on 2026-12-11
+  (#1). No re-export: the package name changes, so the projects' calls
+  change anyway.
+- 2026-12-11: first published version 0.1.0; numbering restarts from
+  zero, without following that of `quarto.r` (0.8.0 at the import).
+- A visual identity is added by another package: `inst/templates/<name>/`,
+  shared files in `inst/shared/<name>/` (`shared: <name>` in
+  `template.yml`), default template through the `kquarto.r.template`
+  option. Tests exercise it with the neutral template of
   `tests/testthat/fixtures/`.
-- Un dossier de `reports/` ou `presentations/` dont le nom commence par
-  `_` ou `.` n'est pas publié (règle de Quarto) ; le filtre est dans
-  `list_books()` et `list_presentations()`.
-- 2026-12-11 (#3, #7, #9 ; 0.10.2 le 2026-12-15, #21, #24, #27) : la CI
-  vient de kpkg.r (`use_kpkg_docker()`, `use_kpkg_github()`, kpkg.r 0.10.2) et
-  appelle ses workflows réutilisables. Check sous R release seulement : un
-  workflow `CI` (image puis check Ubuntu et site dedans), macOS et Windows dans
-  `R-CMD-check-os` sur `main` et `dev`, actionlint dans `lint`. Pas de
-  couverture (pas de secret Codecov). Le `Dockerfile` (R, Quarto, dépendances)
-  fixe la version de Quarto de tous les jobs (`ARG QUARTO_VERSION`). Écarté :
-  des images macOS et Windows (les conteneurs de job exigent un runner Linux).
-- 2026-12-11 (#9) : le workflow réutilisable
-  `.github/workflows/quarto-render.yaml` rend chaque livre et présentation
-  dans son job, appelé au tag de kquarto.r (même version que
-  `render_site_item()`, comme le composant `quarto-render` de
-  `kquarto.r.inrae` : comparer les deux quand l'un change) ; `r-pkgdown`
-  de kpkg.r reçoit les rendus (`rendered`, kbosirany/kpkg.r#29). Fait
-  avant qu'un projet GitHub en ait besoin : il reste exercé par le livre
-  de démonstration `reports/01_demo_fr`, à garder. `items` se tient à la
-  main. `build_site_ci()` lit le contrat de la CI pour les
-  `dev/build_site.R`, écrits par `use_site_script()` sans logique (#18).
-- 2026-12-14 (#18) : `build_site()` retire `AGENTS` et `CLAUDE` (local et CI).
+- A folder of `reports/` or `presentations/` whose name starts with `_`
+  or `.` is not published (Quarto's rule); the filter is in
+  `list_books()` and `list_presentations()`.
+- 2026-12-11 (#3, #7, #9; `@v1` on 2026-12-17, #21, #24, #27, #32): the
+  CI comes from kpkg.r (`use_kpkg_docker()`, `use_kpkg_github()`) and
+  calls its workflows at the major tag `@v1` (kbosirany/kpkg.r#99); a
+  major version is adapted by hand (`use_kpkg_github()` would erase the
+  `render` job). Check under R release only: a `CI` workflow (image, then
+  Ubuntu check and site inside it), macOS and Windows in `R-CMD-check-os`
+  on `main` and `dev`, actionlint in `lint`. No coverage (no Codecov
+  secret). The `Dockerfile` (R, Quarto, dependencies) sets the Quarto
+  version of all jobs (`ARG QUARTO_VERSION`). Rejected: macOS and Windows
+  images (job containers require a Linux runner).
+- 2026-12-11 (#9): the reusable workflow
+  `.github/workflows/quarto-render.yaml` renders each book and
+  presentation in its own job, called at the kquarto.r tag (same version
+  as `render_site_item()`, like the `quarto-render` component of
+  `kquarto.r.inrae`: compare both when one changes); `r-pkgdown` from
+  kpkg.r receives the renders (`rendered`, kbosirany/kpkg.r#29). Done
+  before a GitHub project needed it: it stays exercised by the
+  demonstration book `reports/01_demo_fr`, to keep. `items` is maintained
+  by hand. `build_site_ci()` reads the CI contract for the
+  `dev/build_site.R` scripts, written by `use_site_script()` without
+  logic (#18).
+- 2026-12-14 (#18): `build_site()` removes `AGENTS` and `CLAUDE` (locally
+  and in CI).
 
-## Périmètre
+## Scope
 
-`kable()` et `source_report_setup()` sont appelés dans les chapitres des
-projets : les retirer casserait leurs rapports.
+`kable()` and `source_report_setup()` are called in the chapters of the
+projects: removing them would break their reports.
 
-## Conventions
+## Exceptions to the global rules
 
-- Code, commentaires, roxygen et commits (`feat:`, `fix:`...) en anglais ;
-  `README.md` et `NEWS.md` en français. 80 caractères par ligne.
-- Une fonction par fichier est la règle ; les fichiers actuels regroupent
-  plusieurs fonctions.
-- Branches : issue, branche depuis `dev`, PR en brouillon vers `dev` ;
-  `dev` va dans `main` pour une version.
+- Language: 2026-12-17 (#35), the docs are in English. The demonstration
+  book `reports/01_demo_fr` stays in French: it shows a French book.
+- The files of `R/` still group several functions.
 
-## Vérifier un changement
+## Checking a change
 
-Installer le package avant les tests : les chapitres rendus par Quarto
-appellent `kquarto.r::` dans un autre processus, que `load_all()` ne couvre
-pas.
+Install the package before the tests: the chapters rendered by Quarto
+call `kquarto.r::` in another process, which `load_all()` does not cover.
 
 ```bash
 R CMD INSTALL . && Rscript -e 'devtools::test()'

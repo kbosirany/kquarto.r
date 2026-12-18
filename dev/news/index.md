@@ -2,6 +2,12 @@
 
 ## kquarto.r (development version)
 
+- The reusable workflow `quarto-render` is called at the moving major
+  tag `v1` (`quarto-render.yaml@v1`), moved to each release by the new
+  workflow `release-tag`, as in kpkg.r: minor and patch versions arrive
+  without changing the callers’ workflows. The next release is 1.0.0
+  ([\#41](https://github.com/kbosirany/kquarto.r/issues/41)).
+
 ## kquarto.r 0.2.4
 
 - `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English,

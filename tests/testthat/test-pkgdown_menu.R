@@ -117,7 +117,37 @@ test_that("update_pkgdown_yml works with presentations only", {
   )
   config <- yaml::read_yaml(file)
   expect_null(config$navbar$components$reports)
-  expect_equal(config$navbar$structure$left, "presentations")
+  expect_equal(
+    config$navbar$structure$left,
+    c("intro", "reference", "articles", "tutorials", "news", "presentations")
+  )
+})
+
+test_that("without navbar left, the pkgdown defaults are kept (#45)", {
+  dir <- local_book_env()
+  suppressMessages(create_book("a_fr", path_reports = dir, title = "A"))
+  file <- file.path(dir, "_pkgdown.yml")
+  writeLines("url: https://example.org", file)
+
+  update_pkgdown_yml(path_reports = dir, pkgdown_file = file)
+  expect_equal(
+    yaml::read_yaml(file)$navbar$structure$left,
+    c("intro", "reference", "articles", "tutorials", "news", "reports")
+  )
+
+  # an existing left is kept as written, the menu added to it
+  writeLines(c("navbar:", "  structure:", "    left: [reference]"), file)
+  update_pkgdown_yml(path_reports = dir, pkgdown_file = file)
+  expect_equal(
+    yaml::read_yaml(file)$navbar$structure$left, c("reference", "reports")
+  )
+
+  # without add_to_navbar, no left is written
+  unlink(file)
+  update_pkgdown_yml(
+    path_reports = dir, pkgdown_file = file, add_to_navbar = FALSE
+  )
+  expect_null(yaml::read_yaml(file)$navbar$structure$left)
 })
 
 test_that("the menus have a header by category, Package then Others", {

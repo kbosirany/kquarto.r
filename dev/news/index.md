@@ -13,6 +13,19 @@
   `articles/kquarto-r.html`
   ([\#43](https://github.com/kbosirany/kquarto.r/issues/43)).
 
+- [`update_pkgdown_yml()`](https://kbosirany.github.io/kquarto.r/dev/reference/update_pkgdown_yml.md),
+  and so
+  [`build_site()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site.md)
+  and
+  [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/dev/reference/build_site_ci.md),
+  keep the default navbar entries of pkgdown (“Get started”,
+  “Reference”, “Articles”, “Changelog”) when `_pkgdown.yml` has no
+  `navbar: structure: left`; they only showed “Reports” and
+  “Presentations”
+  ([\#45](https://github.com/kbosirany/kquarto.r/issues/45)). A `left`
+  written by a former version stays as it is: remove it from
+  `_pkgdown.yml` to get the defaults back.
+
 ## kquarto.r 0.2.4
 
 - `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English,

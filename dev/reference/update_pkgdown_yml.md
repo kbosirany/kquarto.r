@@ -63,7 +63,10 @@ update_pkgdown_yml(
 
 - add_to_navbar:
 
-  Whether to add the components to `navbar: structure: left`.
+  Whether to add the components to `navbar: structure: left`. Without
+  such an entry, it starts from the default of pkgdown (`intro`,
+  `reference`, `articles`, `tutorials`, `news`), so that the site keeps
+  these entries.
 
 - dirname_presentations:
 

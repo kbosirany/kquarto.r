@@ -15,7 +15,10 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/kquarto-r.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
+<li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-reports" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Reports</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-reports"><li><a class="dropdown-item" href="../reports/01_demo_fr/index.html">Démonstration</a></li>
   </ul></li>
@@ -38,6 +41,7 @@
 <h2 class="pkg-version" data-toc-text="development version" id="kquartor-development-version">kquarto.r (development version)<a class="anchor" aria-label="anchor" href="#kquartor-development-version"></a></h2>
 <ul><li><p>The reusable workflow <code>quarto-render</code> is called at the moving major tag <code>v1</code> (<code>quarto-render.yaml@v1</code>), moved to each release by the new workflow <code>release-tag</code>, as in kpkg.r: minor and patch versions arrive without changing the callers’ workflows. The next release is 1.0.0 (<a href="https://github.com/kbosirany/kquarto.r/issues/41" class="external-link">#41</a>).</p></li>
 <li><p>The vignette is renamed <code>kquarto-r.Rmd</code> so that pkgdown shows it as “Get started”; its page moves from <code>articles/kquarto.r.html</code> to <code>articles/kquarto-r.html</code> (<a href="https://github.com/kbosirany/kquarto.r/issues/43" class="external-link">#43</a>).</p></li>
+<li><p><code><a href="../reference/update_pkgdown_yml.html">update_pkgdown_yml()</a></code>, and so <code><a href="../reference/build_site.html">build_site()</a></code> and <code><a href="../reference/build_site_ci.html">build_site_ci()</a></code>, keep the default navbar entries of pkgdown (“Get started”, “Reference”, “Articles”, “Changelog”) when <code>_pkgdown.yml</code> has no <code>navbar: structure: left</code>; they only showed “Reports” and “Presentations” (<a href="https://github.com/kbosirany/kquarto.r/issues/45" class="external-link">#45</a>). A <code>left</code> written by a former version stays as it is: remove it from <code>_pkgdown.yml</code> to get the defaults back.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.4" id="kquartor-024">kquarto.r 0.2.4<a class="anchor" aria-label="anchor" href="#kquartor-024"></a></h2>

@@ -8,6 +8,11 @@
   without changing the callers’ workflows. The next release is 1.0.0
   ([\#41](https://github.com/kbosirany/kquarto.r/issues/41)).
 
+- The vignette is renamed `kquarto-r.Rmd` so that pkgdown shows it as
+  “Get started”; its page moves from `articles/kquarto.r.html` to
+  `articles/kquarto-r.html`
+  ([\#43](https://github.com/kbosirany/kquarto.r/issues/43)).
+
 ## kquarto.r 0.2.4
 
 - `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English,

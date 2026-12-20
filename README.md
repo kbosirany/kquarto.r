@@ -8,7 +8,7 @@ then run devtools::build_readme(). -->
 
 [![CI](https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml/badge.svg)](https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml)
 [![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![License: AGPL
 v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 

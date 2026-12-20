@@ -1,9 +1,13 @@
-# kquarto.r (development version)
+# kquarto.r 1.0.0
+
+* The lifecycle is stable: a minor or patch version breaks neither the
+  workflow `quarto-render` nor `render_site_item()`, `build_site_ci()`,
+  `kable()` and `source_report_setup()` (#41).
 
 * The reusable workflow `quarto-render` is called at the moving major tag
   `v1` (`quarto-render.yaml@v1`), moved to each release by the new
   workflow `release-tag`, as in kpkg.r: minor and patch versions arrive
-  without changing the callers' workflows. The next release is 1.0.0
+  without changing the callers' workflows. Hence version 1.0.0
   (#41).
 
 * The vignette is renamed `kquarto-r.Rmd` so that pkgdown shows it as

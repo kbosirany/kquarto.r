@@ -10,7 +10,7 @@ then run devtools::build_readme(). -->
 <!-- badges: start -->
 
 [![CI][github-check-badge]][github-check]
-[![Lifecycle: experimental][lifecycle-badge]][lifecycle]
+[![Lifecycle: stable][lifecycle-badge]][lifecycle]
 [![License: AGPL v3][license-badge]][license]
 
 [github-check-badge]:
@@ -18,9 +18,9 @@ https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml/badge.svg
 [github-check]:
 https://github.com/kbosirany/kquarto.r/actions/workflows/CI.yaml
 [lifecycle-badge]:
-https://img.shields.io/badge/lifecycle-experimental-orange.svg
+https://img.shields.io/badge/lifecycle-stable-brightgreen.svg
 [lifecycle]:
-https://lifecycle.r-lib.org/articles/stages.html#experimental
+https://lifecycle.r-lib.org/articles/stages.html#stable
 [license-badge]:
 https://img.shields.io/badge/License-AGPL_v3-blue.svg
 [license]:

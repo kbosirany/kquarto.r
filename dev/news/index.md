@@ -1,5 +1,7 @@
 # Changelog
 
+## kquarto.r (development version)
+
 ## kquarto.r 1.0.0
 
 - The lifecycle is stable: a minor or patch version breaks neither the

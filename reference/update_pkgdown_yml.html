@@ -35,7 +35,7 @@ by former versions are removed."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">kquarto.r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,7 +43,10 @@ by former versions are removed."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/kquarto-r.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
+<li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-reports" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Reports</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-reports"><li><a class="dropdown-item" href="../reports/01_demo_fr/index.html">Démonstration</a></li>
   </ul></li>
@@ -126,7 +129,9 @@ where the books are rendered, used to build the links.</p></dd>
 
 <dt id="arg-add-to-navbar">add_to_navbar<a class="anchor" aria-label="anchor" href="#arg-add-to-navbar"></a></dt>
 <dd><p>Whether to add the components to
-<code>navbar: structure: left</code>.</p></dd>
+<code>navbar: structure: left</code>. Without such an entry, it starts from the
+default of pkgdown (<code>intro</code>, <code>reference</code>, <code>articles</code>, <code>tutorials</code>,
+<code>news</code>), so that the site keeps these entries.</p></dd>
 
 
 <dt id="arg-dirname-presentations">dirname_presentations<a class="anchor" aria-label="anchor" href="#arg-dirname-presentations"></a></dt>

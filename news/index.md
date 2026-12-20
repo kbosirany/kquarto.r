@@ -1,5 +1,40 @@
 # Changelog
 
+## kquarto.r 1.0.0
+
+- The lifecycle is stable: a minor or patch version breaks neither the
+  workflow `quarto-render` nor
+  [`render_site_item()`](https://kbosirany.github.io/kquarto.r/reference/render_site_item.md),
+  [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/reference/build_site_ci.md),
+  [`kable()`](https://kbosirany.github.io/kquarto.r/reference/kable.md)
+  and
+  [`source_report_setup()`](https://kbosirany.github.io/kquarto.r/reference/source_report_setup.md)
+  ([\#41](https://github.com/kbosirany/kquarto.r/issues/41)).
+
+- The reusable workflow `quarto-render` is called at the moving major
+  tag `v1` (`quarto-render.yaml@v1`), moved to each release by the new
+  workflow `release-tag`, as in kpkg.r: minor and patch versions arrive
+  without changing the callers’ workflows. Hence version 1.0.0
+  ([\#41](https://github.com/kbosirany/kquarto.r/issues/41)).
+
+- The vignette is renamed `kquarto-r.Rmd` so that pkgdown shows it as
+  “Get started”; its page moves from `articles/kquarto.r.html` to
+  `articles/kquarto-r.html`
+  ([\#43](https://github.com/kbosirany/kquarto.r/issues/43)).
+
+- [`update_pkgdown_yml()`](https://kbosirany.github.io/kquarto.r/reference/update_pkgdown_yml.md),
+  and so
+  [`build_site()`](https://kbosirany.github.io/kquarto.r/reference/build_site.md)
+  and
+  [`build_site_ci()`](https://kbosirany.github.io/kquarto.r/reference/build_site_ci.md),
+  keep the default navbar entries of pkgdown (“Get started”,
+  “Reference”, “Articles”, “Changelog”) when `_pkgdown.yml` has no
+  `navbar: structure: left`; they only showed “Reports” and
+  “Presentations”
+  ([\#45](https://github.com/kbosirany/kquarto.r/issues/45)). A `left`
+  written by a former version stays as it is: remove it from
+  `_pkgdown.yml` to get the defaults back.
+
 ## kquarto.r 0.2.4
 
 - `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English,

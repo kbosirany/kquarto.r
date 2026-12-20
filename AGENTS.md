@@ -62,8 +62,8 @@ dependent: it is the former package, whose projects are to be migrated.
   images (job containers require a Linux runner).
 - 2026-12-11 (#9): the reusable workflow
   `.github/workflows/quarto-render.yaml` renders each book and
-  presentation in its own job, called at the kquarto.r tag (same version
-  as `render_site_item()`, like the `quarto-render` component of
+  presentation in its own job, called at the major tag of kquarto.r (see
+  below; like the `quarto-render` component of
   `kquarto.r.inrae`: compare both when one changes); `r-pkgdown` from
   kpkg.r receives the renders (`rendered`, kbosirany/kpkg.r#29). Done
   before a GitHub project needed it: it stays exercised by the
@@ -71,6 +71,14 @@ dependent: it is the former package, whose projects are to be migrated.
   by hand. `build_site_ci()` reads the CI contract for the
   `dev/build_site.R` scripts, written by `use_site_script()` without
   logic (#18).
+- 2026-12-18 (#41, replaces the exact tag of #9): packages call
+  `quarto-render` at the moving major tag `vX`, which `release-tag` moves
+  at each release `vX.Y.Z`, as in kpkg.r (kbosirany/kpkg.r#99);
+  kquarto.r moves to 1.0.0, since `v0` would promise nothing. Price: a
+  minor or patch version breaks neither the workflow nor the functions it
+  and the projects call (`render_site_item()`, `build_site_ci()`,
+  `kable()`, `source_report_setup()`); a test checks that a released
+  version cites its own tag in the header of `quarto-render.yaml`.
 - 2026-12-14 (#18): `build_site()` removes `AGENTS` and `CLAUDE` (locally
   and in CI).
 

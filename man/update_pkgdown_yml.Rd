@@ -32,7 +32,9 @@ the \code{book: title} of each \verb{_quarto.yml}.}
 where the books are rendered, used to build the links.}
 
 \item{add_to_navbar}{Whether to add the components to
-\code{navbar: structure: left}.}
+\code{navbar: structure: left}. Without such an entry, it starts from the
+default of pkgdown (\code{intro}, \code{reference}, \code{articles}, \code{tutorials},
+\code{news}), so that the site keeps these entries.}
 
 \item{dirname_presentations}{Presentation folder names, relative to
 \code{path_presentations}. By default, every presentation found in

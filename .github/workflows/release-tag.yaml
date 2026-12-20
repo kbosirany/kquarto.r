@@ -1,0 +1,39 @@
+# Moves the major tag `vX` to each release `vX.Y.Z` of kquarto.r (#41),
+# as in kpkg.r (kbosirany/kpkg.r#99): packages call the reusable workflow
+# quarto-render at `@vX`, like `actions/checkout@v5`, and get a minor or
+# patch release without changing their workflows. A major release creates
+# a new tag `vX`, which a package reaches by editing its `uses:` line.
+on:
+  release:
+    types: [published]
+
+name: release-tag
+
+permissions: read-all
+
+jobs:
+  major-tag:
+    # A pre-release does not reach the packages
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Move the major tag to the release
+        env:
+          # Through env, not ${{ }} in the script: no injection
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # Only the tags vX.Y.Z of usethis::use_version()
+          if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag $RELEASE_TAG is not vX.Y.Z"
+            exit 1
+          fi
+          major="${RELEASE_TAG%%.*}"
+
+          # GITHUB_SHA: the commit of the release tag, not of the branch
+          git tag --force "$major" "$GITHUB_SHA"
+          git push --force origin "refs/tags/$major"
+          echo "Tag $major moved to $RELEASE_TAG"

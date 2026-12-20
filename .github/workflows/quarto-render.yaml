@@ -6,7 +6,7 @@
 # builds the site without rendering them again (input `rendered`):
 #   jobs:
 #     render:
-#       uses: kbosirany/kquarto.r/.github/workflows/quarto-render.yaml@<tag>
+#       uses: kbosirany/kquarto.r/.github/workflows/quarto-render.yaml@v1
 #       with:
 #         items: '["reports/01_first_fr", "presentations/seminar"]'
 #     pkgdown:
@@ -16,8 +16,10 @@
 #         rendered: true
 #       permissions:
 #         contents: write
-# The tag of kquarto.r is the version of render_site_item() that the jobs
-# call: use the version of kquarto.r that the package installs.
+# The major tag `v1` follows the latest release 1.y.z of kquarto.r
+# (workflow release-tag, #41). The jobs call the render_site_item() of the
+# kquarto.r that the package installs: any 1.y.z works, since a minor or
+# patch version breaks neither this workflow nor its R functions.
 #
 # Contract with r-pkgdown (kpkg.r#29): each job renders its item in
 # KPKG_DEST (`docs`, `docs/dev` on dev: PKGDOWN_DEV_MODE) and uploads the

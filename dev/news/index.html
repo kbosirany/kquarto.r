@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kquarto.r</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.2.4.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,8 +38,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="kquartor-development-version">kquarto.r (development version)<a class="anchor" aria-label="anchor" href="#kquartor-development-version"></a></h2>
-<ul><li><p>The reusable workflow <code>quarto-render</code> is called at the moving major tag <code>v1</code> (<code>quarto-render.yaml@v1</code>), moved to each release by the new workflow <code>release-tag</code>, as in kpkg.r: minor and patch versions arrive without changing the callers’ workflows. The next release is 1.0.0 (<a href="https://github.com/kbosirany/kquarto.r/issues/41" class="external-link">#41</a>).</p></li>
+<h2 class="pkg-version" data-toc-text="1.0.0" id="kquartor-100">kquarto.r 1.0.0<a class="anchor" aria-label="anchor" href="#kquartor-100"></a></h2>
+<ul><li><p>The lifecycle is stable: a minor or patch version breaks neither the workflow <code>quarto-render</code> nor <code><a href="../reference/render_site_item.html">render_site_item()</a></code>, <code><a href="../reference/build_site_ci.html">build_site_ci()</a></code>, <code><a href="../reference/kable.html">kable()</a></code> and <code><a href="../reference/source_report_setup.html">source_report_setup()</a></code> (<a href="https://github.com/kbosirany/kquarto.r/issues/41" class="external-link">#41</a>).</p></li>
+<li><p>The reusable workflow <code>quarto-render</code> is called at the moving major tag <code>v1</code> (<code>quarto-render.yaml@v1</code>), moved to each release by the new workflow <code>release-tag</code>, as in kpkg.r: minor and patch versions arrive without changing the callers’ workflows. Hence version 1.0.0 (<a href="https://github.com/kbosirany/kquarto.r/issues/41" class="external-link">#41</a>).</p></li>
 <li><p>The vignette is renamed <code>kquarto-r.Rmd</code> so that pkgdown shows it as “Get started”; its page moves from <code>articles/kquarto.r.html</code> to <code>articles/kquarto-r.html</code> (<a href="https://github.com/kbosirany/kquarto.r/issues/43" class="external-link">#43</a>).</p></li>
 <li><p><code><a href="../reference/update_pkgdown_yml.html">update_pkgdown_yml()</a></code>, and so <code><a href="../reference/build_site.html">build_site()</a></code> and <code><a href="../reference/build_site_ci.html">build_site_ci()</a></code>, keep the default navbar entries of pkgdown (“Get started”, “Reference”, “Articles”, “Changelog”) when <code>_pkgdown.yml</code> has no <code>navbar: structure: left</code>; they only showed “Reports” and “Presentations” (<a href="https://github.com/kbosirany/kquarto.r/issues/45" class="external-link">#45</a>). A <code>left</code> written by a former version stays as it is: remove it from <code>_pkgdown.yml</code> to get the defaults back.</p></li>
 </ul></div>

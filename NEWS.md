@@ -10,6 +10,13 @@
   "Get started"; its page moves from `articles/kquarto.r.html` to
   `articles/kquarto-r.html` (#43).
 
+* `update_pkgdown_yml()`, and so `build_site()` and `build_site_ci()`, keep
+  the default navbar entries of pkgdown ("Get started", "Reference",
+  "Articles", "Changelog") when `_pkgdown.yml` has no
+  `navbar: structure: left`; they only showed "Reports" and
+  "Presentations" (#45). A `left` written by a former version stays as it
+  is: remove it from `_pkgdown.yml` to get the defaults back.
+
 # kquarto.r 0.2.4
 
 * `README.md`, `NEWS.md`, `AGENTS.md` and the vignette are in English, as

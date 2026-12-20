@@ -101,7 +101,10 @@ test_that("build_site renders the books or the presentations only", {
     config$navbar$components$presentations$menu[[1]]$href,
     "presentations/point/index.html"
   )
-  expect_equal(config$navbar$structure$left, c("reports", "presentations"))
+  expect_equal(
+    config$navbar$structure$left,
+    c(pkgdown_navbar_left, "reports", "presentations")
+  )
 
   rendered <- character()
   build_site(render_reports = FALSE)

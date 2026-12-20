@@ -26,7 +26,9 @@
 #' @param subdir_reports Folder of the pkgdown site (relative to its root)
 #'   where the books are rendered, used to build the links.
 #' @param add_to_navbar Whether to add the components to
-#'   `navbar: structure: left`.
+#'   `navbar: structure: left`. Without such an entry, it starts from the
+#'   default of pkgdown (`intro`, `reference`, `articles`, `tutorials`,
+#'   `news`), so that the site keeps these entries.
 #' @param dirname_presentations Presentation folder names, relative to
 #'   `path_presentations`. By default, every presentation found in
 #'   `path_presentations` (see [list_presentations()]). They form the
@@ -92,6 +94,12 @@ update_pkgdown_yml <- function(dirname_reports = NULL,
 
   lang <- menu_lang(dirname_reports)
 
+  # a `left` written here replaces the default one of pkgdown: start from
+  # the default, so that the menus are added to it (#45)
+  if (isTRUE(add_to_navbar) && is.null(config$navbar$structure$left)) {
+    config$navbar$structure$left <- pkgdown_navbar_left
+  }
+
   # former components, one by language
   old <- paste0("reports_", c("en", "fr"))
   config$navbar$components[old] <- NULL
@@ -127,6 +135,10 @@ update_pkgdown_yml <- function(dirname_reports = NULL,
   yaml::write_yaml(config, pkgdown_file)
   invisible(config)
 }
+
+# The default left part of the pkgdown navbar, as `navbar_structure()` of
+# pkgdown 2.2.1 (internal, hence copied): check it when pkgdown changes.
+pkgdown_navbar_left <- c("intro", "reference", "articles", "tutorials", "news")
 
 # The navbar menu of the presentations (titles from the YAML header of the
 # slides). Removed when there is no presentation.
